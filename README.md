@@ -7,8 +7,6 @@
 <h3 align="center">一叶知源，一契合验</h3>
 <h3 align="center">草木萌发，活水长流</h3>
 
-> **底座来源声明**：本项目前端基于 **若依（RuoYi）** 系列开源框架二次开发，后端微服务底座同样源自 **若依（RuoYi）** 开源项目，遵循其原开源协议（详见对应官网/仓库 LICENSE）。在此向原作者致谢。本项目在其基础上重构为契约驱动架构，与原项目的差异部分版权归本项目所有。
-
 > 以 **OpenAPI 契约为唯一事实来源** 的多端电影平台，业务实例对齐豆瓣电影首页。
 >
 > **莂**（bié），古时契约剖分合验之信物——大书中央，中破别之，双方各执其半，合则为信。以此命名，取"一份契约、各端剖分、履约合验"之意。英文名 **Bieyuan Full-Stack Architecture**，代码前缀 `bieyuan_`。
@@ -24,7 +22,7 @@ spec/{module}/openapi/*.yaml
   → 编译期类型校验
 ```
 
-## 架构流程图 %{#architecture-flow}%
+## 架构流程图
 
 ```mermaid
 flowchart TB
@@ -137,71 +135,22 @@ flowchart TB
 ```
 bieyuan-platform/
 │
-├── spec/                                      ✅ 唯一事实来源（人工维护）
-│   ├── redocly.yaml                           契约 lint 配置
-│   ├── _shared/openapi/problem-details.yaml   RFC 7807 统一错误
-│   ├── movie/openapi/movie.yaml               电影条目、详情、搜索
-│   ├── review/openapi/review.yaml             短评、长评、评分
-│   ├── chart/openapi/chart.yaml               正在热映、即将上映、热门榜单
-│   ├── tv/openapi/tv.yaml                     ★ 电视剧条目与分类
-│   └── collection/openapi/collection.yaml     用户"想看/看过"、片单
+├── spec/          📜 契约层 —— 唯一事实来源（人工维护的 OpenAPI YAML，按业务模块拆分）
 │
-├── services/                                  Spring Cloud 微服务 (bieyuan-Cloud 结构，纯 Boot3 体系)
-│   ├── pom.xml                                  com.bieyuan:BieYuan-backend，Boot 3.2.10 + Spring Cloud Alibaba，Java 17
-│   ├── bieyuan-gateway/                         网关 8080：路由前缀与各契约 servers.url 对齐
-│   ├── bieyuan-auth/                            认证 9200（/login /captchaImage /getInfo /getRouters，RuoYi 风格）
-│   ├── bieyuan-api/                             Feign 远程接口
-│   ├── bieyuan-common/                          公共响应/工具
-│   ├── bieyuan-modules/
-│   │   ├── bieyuan-system/  ★ 9206 用户/角色/菜单（接口形态对齐若依 /system/user/*）
-│   │   ├── bieyuan-gen/     bieyuan-job/    bieyuan-file/
-│   │   ├── bieyuan-movie/   ★ api/ ❌生成 · controller/ service/ ✅ · test/ ✅含契约一致性测试
-│   │   ├── bieyuan-review/  ★
-│   │   ├── bieyuan-chart/   ★
-│   │   ├── bieyuan-tv/      ★
-│   │   └── bieyuan-collection/ ★
-│   └── bieyuan-visual/
+├── services/      ☕ 服务层 —— Spring Cloud 微服务（网关 / 认证 / 业务模块，接口层由契约生成）
 │
-│   # 注意：services 下只保留微服务 Boot3 体系；RuoYi-Vue 单体源码保持在仓库外，
-│   # 业务实现"参考若依"但不引入其代码，禁止混入单体模块
+├── packages/      📦 共享包 —— 跨端共享的 TS 类型（契约生成）与 UI 组件
 │
-├── packages/                                  ✅ 跨 app 共享的前端包
-│   ├── contract/                              ❌ 生成的 TS 类型（跨端共享）
-│   │   ├── movie/  review/  chart/  tv/  collection/
-│   └── ui/                                    ✅ 共享 Vue 组件
+├── apps/          🖥️ 应用层 —— 各端应用（Vue3 管理端 / Electron / RN / Flutter / UniApp / KMP）
 │
-├── apps/                                      ✅ 所有可独立运行的应用
-│   ├── bieyuan_admin/                         Vue3 + Vite（bieyuan-Cloud-Vue3 结构）
-│   │   ├── src/api/                           ❌ orval 生成
-│   │   ├── src/views/                         ✅ 手写页面（含 __tests__/ Vitest + MSW）
-│   │   ├── e2e/                               ✅ Playwright E2E
-│   │   └── ai-tests/                          🤖 AI 生成的测试草稿（人审后合入）
-│   ├── bieyuan_desktop/                       Electron 桌面端（复用 admin 页面）
-│   ├── bieyuan_rn/                            React Native（Expo，引用 @bieyuan/contract）
-│   ├── bieyuan_flutter/                       Flutter（lib/api 由 dart 模板生成）
-│   ├── bieyuan_uniapp/                        UniApp 跨端（含 legacy-wechat 原小程序）
-│   └── bieyuan_kmp/                           Kotlin Multiplatform
+├── deploy/        🚀 部署配置 —— 宝塔 / Helm / K8s / Argo CD / 策略门禁
 │
-├── deploy/                                    ✅ 部署配置（人工维护）
-│   ├── bt/                                    宝塔一键部署（deploy.config.js 多环境 + deploy.sh + deploy.mjs）
-│   ├── helm/                                  Helm charts（服务与前端）
-│   ├── k8s/                                   Kustomize overlays（staging / prod）
-│   ├── argocd/                                Argo CD Application / ApplicationSet
-│   └── policies/                              🤖 OPA / Kyverno 策略（部署门禁）
+├── scripts/       🔧 脚本 —— 契约生成、契约校验、AI 测试与部署门禁
 │
-├── scripts/
-│   ├── gen-services.sh                        服务层契约生成
-│   ├── gen-frontend.sh                        redocly lint + orval / dart / kotlin 生成
-│   ├── test-contract.sh                       ✅ 契约 lint + 破坏性变更检测
-│   ├── ai-test-generate.sh                    🤖 从 spec 触发 AI 生成测试草稿
-│   ├── ai-test-gate.sh                        🤖 AI 测试质量门禁（断言强度/契约一致性）
-│   ├── ai-deploy-plan.sh                      🤖 AI 生成部署计划（影响分析 + 回滚预案）
-│   └── ai-deploy-gate.sh                      🤖 部署门禁（契约漂移 + 策略 + 金丝雀阈值）
-│
-├── pnpm-workspace.yaml
-├── docker-compose.yml
-└── README.md
+└── pnpm-workspace.yaml / docker-compose.yml
 ```
+
+> ✅ 人工维护　❌ 由契约生成（禁止手改）　🤖 AI 生成 / 门禁　★ 新增模块
 
 ## 六、各端契约消费方式
 
@@ -368,3 +317,7 @@ pnpm --filter by-demo-main build:pro   # 主应用产物 dist/by-demo-main/
 - ❌ 自动生成（禁止手改）
 - ★ 新增模块
 - 🤖 AI 生成 / AI 门禁
+
+---
+
+> **底座来源声明**：本项目前端基于 **若依（RuoYi）** 系列开源框架二次开发，后端微服务底座同样源自 **若依（RuoYi）** 开源项目，遵循其原开源协议（详见对应官网/仓库 LICENSE）。在此向原作者致谢。本项目在其基础上重构为契约驱动架构，与原项目的差异部分版权归本项目所有。
