@@ -82,12 +82,12 @@ export const zhConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
             },
           ],
         },
-        {
-          text: '组件文档',
-          items: [
-            { text: 'witPlayer<br>AI视频播放器', link: '/core-concepts/' },
-          ],
-        },
+        // {
+        //   text: '组件文档',
+        //   items: [
+        //     { text: 'witPlayer<br>AI视频播放器', link: '/core-concepts/' },
+        //   ],
+        // },
         // {
         //   text: '手册',
         //   collapsed: false,

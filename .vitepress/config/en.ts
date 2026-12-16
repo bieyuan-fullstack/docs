@@ -89,12 +89,12 @@ export const enConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
             },
           ],
         },
-        {
-          text: 'Components',
-          items: [
-            { text: 'witPlayer<br>AI Video Player', link: '/en/core-concepts/' },
-          ],
-        },
+        // {
+        //   text: 'Components',
+        //   items: [
+        //     { text: 'witPlayer<br>AI Video Player', link: '/en/core-concepts/' },
+        //   ],
+        // },
       ],
     },
   },
