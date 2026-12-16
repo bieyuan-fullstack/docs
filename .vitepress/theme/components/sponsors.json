@@ -2,23 +2,6 @@
   "platinum": [],
   "gold": [],
   "silver": [
-    {
-      "name": "恒昌医药",
-      "url": "https://www.hcyy.com/",
-      "imgSrc": "/banners/hc-light.png",
-      "imgSrcDark": "/banners/hc-dark.png"
-    },
-    {
-      "name": "益丰大药房",
-      "url": "#",
-      "imgSrc": "/banners/yf-light.png",
-      "imgSrcDark": "/banners/yf-dark.png"
-    },
-    {
-      "name": "湘雅医院",
-      "url": "#",
-      "imgSrc": "/banners/xyyy-light.png",
-      "imgSrcDark": "/banners/xyyy-dark.png"
-    }
+    
   ]
 }
