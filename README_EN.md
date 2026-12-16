@@ -36,6 +36,61 @@
 
 ## 🏛️ Architecture Layers Overview
 
+```mermaid
+flowchart TB
+    SPEC{{"📜 Contract Layer spec/<br/>OpenAPI YAML · Single Source of Truth · Human-maintained"}}
+
+    subgraph GEN["⚙️ Contract Generation Layer"]
+        direction LR
+        GJ["openapi-generator<br/>Spring interfaces + DTOs"]
+        GT["orval<br/>vue-query + TS types"]
+        GD["Dart template<br/>Flutter client"]
+        GK["Kotlin template<br/>KMP shared layer"]
+    end
+
+    subgraph SVC["☕ Service Layer services/ · Spring Cloud Microservices"]
+        direction LR
+        GW["bieyuan-gateway<br/>:8080"]
+        AUTH["bieyuan-auth<br/>:9200"]
+        BIZ["bieyuan-movie / review<br/>chart / tv / collection"]
+    end
+
+    subgraph APP["🖥️ Application Layer apps/ · Multi-Platform"]
+        direction LR
+        ADM["Vue3 Admin<br/>+ Electron Desktop"]
+        MOB["React Native / UniApp"]
+        XPL["Flutter / KMP"]
+    end
+
+    subgraph GATE["🤖 AI Testing & Deployment Gates"]
+        direction LR
+        T["Contract consistency + assertion strength<br/>+ human review for high risk"]
+        D["Canary rollout<br/>+ auto rollback"]
+    end
+
+    SHIP(["🚀 Production Release · Human Sign-off"])
+
+    SPEC ==>|"Contract review"| GEN
+    GJ --> SVC
+    GT --> ADM
+    GT -.-> MOB
+    GD --> XPL
+    GK --> XPL
+    SVC ==>|"REST · Gateway routing"| APP
+    APP ==> T
+    T --> D
+    D ==> SHIP
+
+    style SPEC fill:#eaf6e0,stroke:#27876c,stroke-width:2px,color:#27876c
+    style SHIP fill:#27876c,stroke:#27876c,color:#ffffff
+    style GEN fill:#f6faf2,stroke:#75b96a,stroke-dasharray: 6 4
+    style SVC fill:#f6faf2,stroke:#75b96a,stroke-dasharray: 6 4
+    style APP fill:#f6faf2,stroke:#75b96a,stroke-dasharray: 6 4
+    style GATE fill:#faf6ea,stroke:#d4a855,stroke-dasharray: 6 4
+```
+
+> **Legend**: Solid green main path = Contract → Generation → Services/Apps → Gates → Release; dashed groups = layer boundaries; gold = AI gate layer; dark-green endpoint = release after human sign-off.
+
 | Layer | Module | Core Capabilities |
 | --- | --- | --- |
 | **🎨 Product Design Layer** | Design-to-Code | Feed designs/prototypes directly into AI to generate multi-platform page code; design tokens and component specs reused with generation; design finalization triggers generation in parallel with development |

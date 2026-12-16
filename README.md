@@ -24,6 +24,63 @@ spec/{module}/openapi/*.yaml
   → 编译期类型校验
 ```
 
+## 架构流程图 %{#architecture-flow}%
+
+```mermaid
+flowchart TB
+    SPEC{{"📜 契约层 spec/<br/>OpenAPI YAML · 唯一事实源 · 人工维护"}}
+
+    subgraph GEN["⚙️ 契约生成层"]
+        direction LR
+        GJ["openapi-generator<br/>Spring 接口 + DTO"]
+        GT["orval<br/>vue-query + TS 类型"]
+        GD["Dart 模板<br/>Flutter 客户端"]
+        GK["Kotlin 模板<br/>KMP 共享层"]
+    end
+
+    subgraph SVC["☕ 服务层 services/ · Spring Cloud 微服务"]
+        direction LR
+        GW["bieyuan-gateway<br/>:8080"]
+        AUTH["bieyuan-auth<br/>:9200"]
+        BIZ["bieyuan-movie / review<br/>chart / tv / collection"]
+    end
+
+    subgraph APP["🖥️ 应用层 apps/ · 多端统一"]
+        direction LR
+        ADM["Vue3 管理端<br/>+ Electron 桌面"]
+        MOB["React Native / UniApp"]
+        XPL["Flutter / KMP"]
+    end
+
+    subgraph GATE["🤖 AI 测试与部署门禁"]
+        direction LR
+        T["契约一致性 + 断言强度<br/>+ 人工高风险裁定"]
+        D["Canary 灰度<br/>+ 自动回滚"]
+    end
+
+    SHIP(["🚀 生产发布 · 人工签核"])
+
+    SPEC ==>|"契约审查"| GEN
+    GJ --> SVC
+    GT --> ADM
+    GT -.-> MOB
+    GD --> XPL
+    GK --> XPL
+    SVC ==>|"REST · 网关路由"| APP
+    APP ==> T
+    T --> D
+    D ==> SHIP
+
+    style SPEC fill:#eaf6e0,stroke:#27876c,stroke-width:2px,color:#27876c
+    style SHIP fill:#27876c,stroke:#27876c,color:#ffffff
+    style GEN fill:#f6faf2,stroke:#75b96a,stroke-dasharray: 6 4
+    style SVC fill:#f6faf2,stroke:#75b96a,stroke-dasharray: 6 4
+    style APP fill:#f6faf2,stroke:#75b96a,stroke-dasharray: 6 4
+    style GATE fill:#faf6ea,stroke:#d4a855,stroke-dasharray: 6 4
+```
+
+> **图例**：绿色实线主链路 = 契约 → 生成 → 服务/应用 → 门禁 → 发布；虚线分组 = 各层边界；金色 = AI 门禁层；深绿终点 = 人工签核后发布。
+
 ## 二、前后端融合
 
 莂源架构中的"融合"，不是把 Java 和 TypeScript 塞进同一个文件，而是发生在**契约层**：前后端在实现上独立演进，在接口边界上由同一份机器可读的契约强制对齐。
