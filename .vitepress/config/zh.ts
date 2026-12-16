@@ -37,11 +37,7 @@ export const zhConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
         link: '/introduction.html',
         activeMatch: '^/introduction.html',
       },
-      {
-        text: '快速开始',
-        link: '/getting-started.html',
-        activeMatch: '^/getting-started.html',
-      },
+      // { text: '快速开始', link: '/getting-started.html', activeMatch: '^/getting-started.html' },
       // { text: '参考文档', link: '/core-concepts/', activeMatch: '^/core-concepts/' },
       // { text: '手册', link: '/cookbook/', activeMatch: '^/cookbook/' },
       {

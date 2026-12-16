@@ -37,11 +37,11 @@ export const enConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
         link: '/en/introduction.html',
         activeMatch: '^/en/introduction.html',
       },
-      {
-        text: 'Quick Start',
-        link: '/en/getting-started.html',
-        activeMatch: '^/en/getting-started.html',
-      },
+      // {
+      //   text: 'Quick Start',
+      //   link: '/en/getting-started.html',
+      //   activeMatch: '^/en/getting-started.html',
+      // },
       // {
       //   text: 'Reference Documentation',
       //   link: '/en/core-concepts/',
