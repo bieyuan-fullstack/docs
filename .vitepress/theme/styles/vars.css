@@ -3,25 +3,34 @@
  * -------------------------------------------------------------------------- */
 
 :root {
-  --c-yellow-1: #ffd859;
-  --c-yellow-2: #f7d336;
-  --c-yellow-3: #dec96e;
-  --c-yellow-soft-1: #ecb732;
-  --c-yellow-soft-2: #c99513;
+  /* 草木绿品牌色（莂源标志同源） */
+  --c-leaf-1: #75b96a;
+  --c-leaf-2: #8fcb7e;
+  --c-leaf-3: #27876c;
+  --c-leaf-soft: #316334;
+  --c-leaf-bg: #f3f8ef;
+  --c-seed: #d4a855;
+  --c-seed-soft: #e3c98e;
 
-  --c-teal: #086367;
-  --c-teal-light: #33898d;
+  --c-yellow-1: var(--c-seed);
+  --c-yellow-2: var(--c-seed-soft);
+  --c-yellow-3: #c9a25a;
+  --c-yellow-soft-1: #b98d3e;
+  --c-yellow-soft-2: #9c742c;
 
-  --c-white-dark: #f8f8f8;
+  --c-teal: #27876c;
+  --c-teal-light: #4aa287;
+
+  --c-white-dark: var(--c-leaf-bg);
   --c-black-darker: #0d121b;
   --c-black: #111827;
   --c-black-light: #161f32;
   --c-black-lighter: #262a44;
 
-  --c-green-1: #52ce63;
-  --c-green-2: #8ae99c;
-  --c-green-3: #51a256;
-  --c-green-soft: #316334;
+  --c-green-1: var(--c-leaf-1);
+  --c-green-2: var(--c-leaf-2);
+  --c-green-3: var(--c-leaf-3);
+  --c-green-soft: var(--c-leaf-soft);
 
   /* light theme is a bit different */
   --vp-c-brand-1: var(--vp-c-green-1);
@@ -38,7 +47,7 @@
 
   --vp-c-brand-dark: var(--c-green-soft);
   --vp-c-brand-darker: var(--c-green-soft);
-  --vp-c-brand-dimm: rgba(100, 108, 255, 0.08);
+  --vp-c-brand-dimm: rgba(117, 185, 106, 0.08);
   --vp-c-brand-text: var(--c-text-light-1);
   --c-bg-accent: var(--c-white-dark);
   --code-bg-color: var(--c-white-dark);
@@ -59,9 +68,9 @@ html.dark:root {
   --c-divider-dark: rgba(84, 84, 88, 0.48); */
   /* --c-brand-light: var(--c-yellow-light); */
 
-  --vp-c-brand-1: var(--c-yellow-1);
-  --vp-c-brand-2: var(--c-yellow-2);
-  --vp-c-brand-3: var(--c-yellow-3);
+  --vp-c-brand-1: var(--c-leaf-2);
+  --vp-c-brand-2: var(--c-leaf-1);
+  --vp-c-brand-3: var(--c-leaf-3);
 
   --vp-c-bg-alpha-with-backdrop: rgba(20, 25, 36, 0.7);
   --vp-c-bg-alpha-without-backdrop: rgba(20, 25, 36, 0.9);
@@ -90,8 +99,8 @@ html.dark:root {
 
   --vp-home-hero-name-background: -webkit-linear-gradient(
     78deg,
-    var(--c-yellow-2) 30%,
-    var(--c-green-2)
+    var(--c-leaf-1) 30%,
+    var(--c-leaf-3)
   );
 }
 
@@ -104,15 +113,15 @@ html.dark .DocSearch {
  * -------------------------------------------------------------------------- */
 
 :root {
-  --vp-button-brand-border: var(--c-yellow-soft-1);
-  --vp-button-brand-text: var(--c-black);
-  --vp-button-brand-bg: var(--c-yellow-1);
-  --vp-button-brand-hover-border: var(--c-yellow-2);
-  --vp-button-brand-hover-text: var(--c-black-darker);
-  --vp-button-brand-hover-bg: var(--c-yellow-2);
-  --vp-button-brand-active-border: var(--c-yellow-soft-1);
-  --vp-button-brand-active-text: var(--c-black-darker);
-  --vp-button-brand-active-bg: var(--vp-button-brand-bg);
+  --vp-button-brand-border: var(--c-leaf-3);
+  --vp-button-brand-text: #ffffff;
+  --vp-button-brand-bg: var(--c-leaf-1);
+  --vp-button-brand-hover-border: var(--c-leaf-1);
+  --vp-button-brand-hover-text: #ffffff;
+  --vp-button-brand-hover-bg: var(--c-leaf-2);
+  --vp-button-brand-active-border: var(--c-leaf-3);
+  --vp-button-brand-active-text: #ffffff;
+  --vp-button-brand-active-bg: var(--c-leaf-3);
 }
 
 /**
@@ -123,13 +132,13 @@ html.dark .DocSearch {
   --vp-home-hero-name-color: transparent;
   --vp-home-hero-name-background: linear-gradient(
     292deg,
-    var(--c-green-1) 50%,
-    var(--c-green-2)
+    var(--c-leaf-1) 50%,
+    var(--c-leaf-3)
   );
   --vp-home-hero-image-background-image: linear-gradient(
     15deg,
-    var(--c-yellow-2) 65%,
-    var(--c-green-1) 30%
+    var(--c-leaf-2) 65%,
+    var(--c-leaf-1) 30%
   );
   --vp-home-hero-image-filter: blur(40px);
 }
@@ -166,13 +175,13 @@ html.dark .DocSearch {
   border-radius: 2em;
   transition: all 0.15s ease;
   box-sizing: border-box;
-  border: 2px solid var(--c-yellow-2);
+  border: 2px solid var(--c-leaf-1);
 }
 
 .become-sponsor:hover {
-  background-color: var(--c-yellow-1);
+  background-color: var(--c-leaf-bg);
   text-decoration: none;
-  border-color: var(--c-yellow-1);
+  border-color: var(--c-leaf-3);
   color: var(--c-text-light-1);
 }
 

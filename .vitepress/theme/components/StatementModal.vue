@@ -1,4 +1,4 @@
-<template>
+﻿<template>
   <Teleport to="body">
     <div v-if="visible" class="stmt-overlay" @click.self="close">
       <div class="stmt-modal" role="dialog" aria-modal="true">
@@ -16,31 +16,31 @@
           <p>本人于 <strong>2023年12月18日</strong>，通过官方正规渠道（收款方：烟台知行网络科技有限公司）支付了 <strong>1099元</strong> 购买"Vue Shop Vite"前端框架。支付凭证、官方邀请函邮件、密钥交付邮件、官网售卖页及买卖双方微信好友记录等<strong>完整交易证据</strong>均可随时查验，购买渠道正规合法，不容置疑。</p>
           <div class="stmt-evidence">
             <figure>
-              <img src="/evidence/payment.jpg" alt="支付凭证" loading="lazy" />
+              <img src="https://www.bieyuan.cc/evidence/payment.jpg" alt="支付凭证" loading="lazy" />
               <figcaption>证据1：2023年12月18日通过官方渠道支付 1099 元的正规付款凭证（商户全称：烟台知行网络科技有限公司，交易单号可查）。</figcaption>
             </figure>
             <figure>
-              <img src="/evidence/invitation.png" alt="官方购买邀请函邮件" loading="lazy" />
+              <img src="https://www.bieyuan.cc/evidence/invitation.png" alt="官方购买邀请函邮件" loading="lazy" />
               <figcaption>证据2：卖方官方发送的 shop-vite 邀请函邮件，明确金额 1099 元、微信支付、绑定主体信息。</figcaption>
             </figure>
             <figure>
-              <img src="/evidence/secret-key-email.png" alt="加密密钥邮件" loading="lazy" />
+              <img src="https://www.bieyuan.cc/evidence/secret-key-email.png" alt="加密密钥邮件" loading="lazy" />
               <figcaption>证据3：卖方发来的并非源码，而是 VUE_APP_SECRET_KEY 超长加密密钥邮件——所谓"源码"实为依赖密钥才能运行的加密代码。</figcaption>
             </figure>
             <figure>
-              <img src="/evidence/key-instructions.png" alt="密钥配置说明" loading="lazy" />
+              <img src="https://www.bieyuan.cc/evidence/key-instructions.png" alt="密钥配置说明" loading="lazy" />
               <figcaption>证据4：卖方的密钥使用说明——需新建 .env.local 复制数百字符的超长 key，缺钥项目无法运行。</figcaption>
             </figure>
             <figure>
-              <img src="/evidence/official-site.png" alt="官网售卖页" loading="lazy" />
+              <img src="https://www.bieyuan.cc/evidence/official-site.png" alt="官网售卖页" loading="lazy" />
               <figcaption>证据5：卖方官网（vuejs-core.cn）售卖页，Vue Shop Vite 售价 ¥1899（实际收取 1099 元），微信客服与收款方信息可交叉验证。</figcaption>
             </figure>
             <figure>
-              <img src="/evidence/wechat-goodluck.png" alt="卖方微信添加记录" loading="lazy" />
+              <img src="https://www.bieyuan.cc/evidence/wechat-goodluck.png" alt="卖方微信添加记录" loading="lazy" />
               <figcaption>证据6：与卖方客服微信（zxwk-good-luck，昵称 good-luck）的好友关系证明，添加时间 2022-06-20。</figcaption>
             </figure>
             <figure>
-              <img src="/evidence/wechat-rita.png" alt="卖方微信Rita添加记录" loading="lazy" />
+              <img src="https://www.bieyuan.cc/evidence/wechat-rita.png" alt="卖方微信Rita添加记录" loading="lazy" />
               <figcaption>证据7：与卖方另一客服微信（R398291054，Rita）的好友关系证明，添加时间 2023-12-18——即购买当日，交易链条完整闭合。</figcaption>
             </figure>
           </div>
@@ -50,15 +50,15 @@
           <p>此后，本人及团队从底层架构开始，对相关系统进行了<strong>独立自主研发与重构</strong>。目前交付给合作方的所有系统，均为自主研发成果，不包含该产品的任何核心代码。</p>
           <div class="stmt-evidence">
             <figure>
-              <img src="/evidence/vab-code-2.png" alt="vab.ts 混淆与反调试代码截图" loading="lazy" />
+              <img src="https://www.bieyuan.cc/evidence/vab-code-2.png" alt="vab.ts 混淆与反调试代码截图" loading="lazy" />
               <figcaption>证据8：卖方源码 vab.ts 实拍——通过 Unicode 转义隐藏环境变量与密钥字段名（\u0064\u0065... 写法），密钥长度不足 50 位即每 50 毫秒清空缓存并强制刷新页面，并植入 blockFn 反调试函数（无限 debugger）阻止购买者审查代码。</figcaption>
             </figure>
             <figure>
-              <img src="/evidence/obfuscated-code.png" alt="Unicode 混淆代码截图" loading="lazy" />
+              <img src="https://www.bieyuan.cc/evidence/obfuscated-code.png" alt="Unicode 混淆代码截图" loading="lazy" />
               <figcaption>证据9：vue-shop-vite-icon.es.js 内部同样使用 Unicode 转义隐藏环境变量与密钥字段名，并植入密钥校验与 location.reload() 强制刷新逻辑。</figcaption>
             </figure>
             <figure>
-              <img src="/evidence/remote-code.png" alt="远程控制代码" loading="lazy" />
+              <img src="https://www.bieyuan.cc/evidence/remote-code.png" alt="远程控制代码" loading="lazy" />
               <figcaption>证据10：代码中存在的远程校验逻辑——打包过程向其云端服务器上传密钥、用户名、域名、项目名等信息并接受远程校验，离开其服务器授权项目即无法构建。</figcaption>
             </figure>
           </div>
@@ -67,11 +67,11 @@
           <p>本人的所有软硬件及框架采购，均有正规的支付凭证（详见证据1）。举报信中所称的"在闲鱼低价购买"纯属无稽之谈。至于捏造本人骗取某项目款140余万元的言论，更是彻头彻尾的诽谤。</p>
           <div class="stmt-evidence stmt-evidence-row">
             <figure>
-              <img src="/evidence/xianyu-profile.jpg" alt="闲鱼账号主页" loading="lazy" />
+              <img src="https://www.bieyuan.cc/evidence/xianyu-profile.jpg" alt="闲鱼账号主页" loading="lazy" />
               <figcaption>证据11-1：本人闲鱼账号主页实拍。</figcaption>
             </figure>
             <figure>
-              <img src="/evidence/xianyu-empty.jpg" alt="闲鱼购买记录为空" loading="lazy" />
+              <img src="https://www.bieyuan.cc/evidence/xianyu-empty.jpg" alt="闲鱼购买记录为空" loading="lazy" />
               <figcaption>证据11-2："我买到的"全部订单为空，本人从未在闲鱼平台购买过任何商品，"闲鱼低价购买"之说纯属捏造。</figcaption>
             </figure>
           </div>

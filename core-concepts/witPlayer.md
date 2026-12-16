@@ -1,6 +1,6 @@
-# witPlayer 视频播放器组件 %{#witPlayer}%
+﻿# witPlayer 视频播放器组件 %{#witPlayer}%
 
-`witPlayer`是一个轻量级视频播放器组件，支持 MP4、HLS/M3U8、直播流，完美适配移动端。支持 P2P 加速：免费公共 tracker 零成本开启，swarm 增长后可一行配置切换自建 tracker；AI 动态去水印：OCR 自动识别画面广告水印并实时高斯模糊打码，还原干净观看画面；AI 动态语言转字幕：自动识别视频语音内容并实时生成字幕；H5 投屏与小窗口：一键投屏到电视大屏，支持画中画悬浮观看，不支持时自动隐藏；AI 陪看问答：截取画面或上传图片向 AI 提问，结合播放时间智能解答观影疑问。体积小巧仅249KB（Gzipped），零依赖，100% TypeScript编写，提供简洁易用的API接口。[在线演示>>](http://demo.wit-ui.com/wit-player/)
+`witPlayer`是一个轻量级视频播放器组件，支持 MP4、HLS/M3U8、直播流，完美适配移动端。支持 P2P 加速：免费公共 tracker 零成本开启，swarm 增长后可一行配置切换自建 tracker；AI 动态去水印：OCR 自动识别画面广告水印并实时高斯模糊打码，还原干净观看画面；AI 动态语言转字幕：自动识别视频语音内容并实时生成字幕；H5 投屏与小窗口：一键投屏到电视大屏，支持画中画悬浮观看，不支持时自动隐藏；AI 陪看问答：截取画面或上传图片向 AI 提问，结合播放时间智能解答观影疑问。体积小巧仅249KB（Gzipped），零依赖，100% TypeScript编写，提供简洁易用的API接口。[在线演示>>](http://demo.bieyuan.cc/wit-player/)
 
 ## 特性 %{#features}%
 
@@ -21,7 +21,7 @@
 
 ```html
 <!-- 1. 引入播放器 -->
-<script src="https://www.wit-ui.com/witplayer/witplayer.js"></script>
+<script src="https://www.bieyuan.cc/witplayer/witplayer.js"></script>
 
 <!-- 2. 创建容器 -->
 <div id="player"></div>
@@ -78,7 +78,7 @@
 业务系统无需集成代码，直接用链接调起播放页（默认开启 P2P 加速，自动识别 m3u8 / mp4）：
 
 ```
-http://b2b.wit-ui.com/?url=https://example.com/video.m3u8
+http://b2b.bieyuan.cc/?url=https://example.com/video.m3u8
 ```
 
 参数说明：`url` 为视频地址；加 `&p2p=0` 可关闭 P2P 加速。

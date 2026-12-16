@@ -1,16 +1,16 @@
----
+﻿---
 layout: home
 
-title: Wit-ui
+title: 莂源
 titleTemplate: AI 全栈构建：契约即代码，代码即交付。以接口契约为基准对齐前后端，在 Monorepo 中集中管理全栈代码，由 AI 驱动代码生成与自动联调，统一交付多端应用与 Spring Cloud 微服务架构。
 
 hero:
-  name: Wit-ui
+  name: 莂源
   text: "AI 全栈构建\n契约即代码 代码即交付"
   tagline: "以接口契约为基准对齐前后端，在 Monorepo 中集中管理全栈代码，由 AI 驱动代码生成与自动联调，统一交付多端应用与 Spring Cloud 微服务架构"
   image:
     src: /logokai.png
-    alt: Wit-ui
+    alt: 莂源
     id: "image-src-kai"
   actions:
     - theme: brand
@@ -19,9 +19,6 @@ hero:
     - theme: cta vueschool
       text: 观看视频介绍
       link: https://www.bilibili.com/video/BV1bD2UBiEMS/
-    # - theme: cta vue-mastery
-    #   text: 获取 Pinia 速查表
-    #   link: https://www.vuemastery.com/pinia?coupon=PINIA-DOCS&via=eduardo
 
 features:
   - title: 🎨 设计到代码（Design-to-Code）
@@ -43,84 +40,29 @@ features:
 ---
 
 <script setup lang="ts">
-import { ref, onMounted, watch } from 'vue'
+import { onMounted, createApp, defineComponent, h } from 'vue'
 import HomeSponsors from '@theme/components/HomeSponsors.vue'
-
-const eyeState = ref(0)
-const isBlinking = ref(false)
-const rotation = ref(0)
-
-// 执行单次眨眼动画
-async function blinkOnce() {
-  isBlinking.value = true
-
-  // 闭眼
-  eyeState.value = 1
-  await sleep(260) // 闭眼持续时间
-
-  // 睁眼
-  eyeState.value = 0
-  await sleep(260) // 睁眼持续时间
-
-  isBlinking.value = false
-}
-
-// 随机时间后触发眨眼
-function scheduleBlink() {
-  if (isBlinking.value) return
-
-  // 随机间隔时间（1-3秒）
-  const randomDelay = 1000 + Math.random() * 2000
-  setTimeout(() => {
-    doubleBlink().then(scheduleBlink)
-  }, randomDelay)
-}
-
-// 执行连续两次眨眼
-async function doubleBlink() {
-  if (isBlinking.value) return
-
-  await blinkOnce()
-  await sleep(50) // 两次眨眼之间的间隔
-  await blinkOnce()
-}
-
-// 辅助函数：模拟sleep
-function sleep(ms: any) {
-  return new Promise((resolve) => setTimeout(resolve, ms))
-}
-
-watch(eyeState, (newState) => {
-  if (newState === 1) {
-    // 闭眼时
-    if (document.querySelector('#image-src-kai') &&  document.querySelector('#image-src-bi')){
-      document.querySelector('#image-src-kai').style.display = 'none'
-      document.querySelector('#image-src-bi').style.display = 'block'
-    }
-  } else {
-    // 睁眼时
-    if (document.querySelector('#image-src-kai') &&  document.querySelector('#image-src-bi')){
-     document.querySelector('#image-src-kai').style.display = 'block'
-     document.querySelector('#image-src-bi').style.display = 'none'
-    }
-  }
-})
+import InteractiveLogo from '@theme/components/InteractiveLogo.vue'
 
 onMounted(() => {
-  if(!document.querySelector('.image-src-bi')) {
-    const container = document.querySelector('.image-container');
-    const firstChild = container.firstElementChild;
-    const img = document.createElement('img');
-    img.src = '/logobi.png';  
-    img.alt = 'Wit-ui';
-    img.className = 'VPImage image-src';
-    img.id = 'image-src-bi';
-
-    const secondChild = firstChild.nextElementSibling;
-    container.insertBefore(img, secondChild);
-  }
-  scheduleBlink()
+  const container = document.querySelector('.image-container')
+  if (!container) return
+  // 隐藏默认 hero 图片，挂载交互式 logo
+  const imgs = container.querySelectorAll('img')
+  imgs.forEach((img) => ((img as HTMLElement).style.display = 'none'))
+  const mountEl = document.createElement('div')
+  mountEl.className = 'interactive-logo-mount'
+  container.appendChild(mountEl)
+  createApp({ render: () => h(InteractiveLogo) }).mount(mountEl)
 })
 </script>
+
+<style>
+.interactive-logo-mount {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+</style>
 
 <HomeSponsors />

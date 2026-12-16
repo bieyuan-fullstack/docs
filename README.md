@@ -1,535 +1,313 @@
-﻿<p align="center">
-  <img alt="logo" src="https://www.wit-ui.com/logo.png" width="160">
-</p>
-
-<h1 align="center">Wit-ui</h1>
-
 <p align="center">
-  <strong>AI 全栈构建：契约即代码，代码即交付</strong><br>
-  以契约为单一事实来源，以 Monorepo 为统一视图，以 AI 为跨端执行引擎，融合微前端多端统一与 Spring Cloud 微服务架构
+  <img alt="莂源 logo" src="https://www.bieyuan.cc/logo.svg" width="160">
 </p>
 
-<p align="center">
-  <a href="https://www.wit-ui.com"><img src="https://img.shields.io/badge/官网-wit--ui.com-4e88f3?logo=googlechrome&logoColor=white" alt="官网"></a>
-  <a href="https://www.wit-ui.com/introduction.html"><img src="https://img.shields.io/badge/文档-introduction-4e88f3?logo=readme&logoColor=white" alt="文档"></a>
-  <a href="README_EN.md"><img src="https://img.shields.io/badge/语言-English-4e88f3?logo=translate&logoColor=white" alt="English"></a>
-</p>
+<h1 align="center">莂源（BieYuan）全栈架构 · 契约驱动全栈式开发</h1>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Vue-3.x-42b883?logo=vuedotjs&logoColor=white" alt="Vue3">
-  <img src="https://img.shields.io/badge/Pinia-2.x-f7d336?logo=vue&logoColor=black" alt="Pinia">
-  <img src="https://img.shields.io/badge/Vite-5.x-646cff?logo=vite&logoColor=white" alt="Vite">
-  <img src="https://img.shields.io/badge/TypeScript-5.x-3178c6?logo=typescript&logoColor=white" alt="TypeScript">
-  <img src="https://img.shields.io/badge/Element_Plus-2.x-409eff?logo=element&logoColor=white" alt="Element Plus">
-</p>
+<h3 align="center">一叶知源，一契合验</h3>
+<h3 align="center">草木萌发，活水长流</h3>
 
-> **10w 级企业级全端全栈架构**，几十个知名企业中后台实践，2026 年最新 AI 全栈融合体系让开发效率提升 **8~10 倍**。
+> **底座来源声明**：本项目前端基于 **若依（RuoYi）** 系列开源框架二次开发，后端微服务底座同样源自 **若依（RuoYi）** 开源项目，遵循其原开源协议（详见对应官网/仓库 LICENSE）。在此向原作者致谢。本项目在其基础上重构为契约驱动架构，与原项目的差异部分版权归本项目所有。
+
+> 以 **OpenAPI 契约为唯一事实来源** 的多端电影平台，业务实例对齐豆瓣电影首页。
 >
-> **核心链路**：需求/原型 → AI 生成 UI 设计稿与设计规范 → Design-to-Code 生成微前端微应用与多端页面 → AI 生成 BFF/微服务骨架与接口契约 → AI 增强的 CI/CD 完成构建部署。
->
-> 冰冻三尺，非一日之寒；积土成山，非斯须之作。十年磨剑终成锋，一朝破竹势如虹——纸上得来终觉浅，绝知此事要躬行。
+> **莂**（bié），古时契约剖分合验之信物——大书中央，中破别之，双方各执其半，合则为信。以此命名，取"一份契约、各端剖分、履约合验"之意。英文名 **Bieyuan Full-Stack Architecture**，代码前缀 `bieyuan_`。
 
-> ⚠️ **声明**：本项目仅提供**架构思路参考与学习交流**，不提供任何源码分享、下载或商用授权，敬请谅解。
+## 一、核心理念
 
----
+以 `spec/` 下的 OpenAPI YAML 作为唯一事实来源（Single Source of Truth），前后端及所有客户端（Web、Electron、React Native、Flutter、UniApp、KMP）的接口类型与客户端代码均从契约生成。人工只维护契约与业务实现，不手写接口类型，不手动同步前后端。
 
-## 🏛️ 架构分层总览
+```
+spec/{module}/openapi/*.yaml
+  → openapi-generator（服务层）
+  + orval / dart / kotlin 生成（前端与多端）
+  → 编译期类型校验
+```
 
-| 层 | 模块 | 核心能力 |
+## 二、前后端融合
+
+莂源架构中的"融合"，不是把 Java 和 TypeScript 塞进同一个文件，而是发生在**契约层**：前后端在实现上独立演进，在接口边界上由同一份机器可读的契约强制对齐。
+
+```
+契约层   spec/{module}/openapi/*.yaml — 唯一事实来源，前后端共同评审
+   ↓ 生成 ↓
+服务层   Spring Cloud 微服务 · openapi-generator 生成接口与 DTO · Controller 实现
+前端     Vue3 Admin · orval 生成 vue-query 客户端 · 页面消费 composable
+多端     Electron · RN · Flutter · UniApp · KMP — 共享同一契约类型
+```
+
+| 效果 | 传统模式 | 契约融合后 |
 | --- | --- | --- |
-| **🎨 产品设计层** | Design-to-Code | 设计稿/原型直接输入 AI 生成多端页面代码，设计令牌与组件规范随生成复用，设计定稿即触发生成，设计与开发并行 |
-| **⚙️ 工程实现层** | 契约驱动生成 | OpenAPI 契约为单一事实来源，Java → 契约 → TS 单向生成，契约变更触发 codegen，编译期暴露类型不一致，AI 完成跨端原子变更 |
-| **🚀 交付流水线层** | AI 增强 DevOps | 双流水线 + 契约触发联动，affected 只构建受影响部分，契约测试 + E2E 验证融合体一致性，AI 生成测试、审查代码与部署配置 |
-| **🏗️ 目标架构层** | 多端统一全栈架构 | 微前端统一多端，Spring Cloud 微服务按业务域拆分，BFF 适配各端，一套后端服务多端消费，独立部署并行迭代 |
-| **☁️ 基础设施层** | 云原生架构 | K8s 编排 + 服务网格 + IaC，环境配置代码化、可复现，弹性伸缩、滚动更新与自愈 |
-| **🧩 工程协同层** | Monorepo | pnpm workspace + Gradle 多模块 + Nx 统一仓库，一次提交覆盖前后端与契约，AI 在完整全栈上下文中做原子化跨端变更 |
+| 类型对齐 | 两端各自手写，靠人自觉保持一致 | 两端从同一份 YAML 生成，天然一致 |
+| 变更传播 | 改字段 → 通知 → 手改 → 联调 | 改 spec → 重新生成 → 两端编译同时报错 |
+| 多端一致 | N 个端 N 份定义 | 各端从同一 spec 生成（TS / Dart / Kotlin） |
 
-> 研发态引入生成式 AI，形成从原型/UI 设计稿到代码、从微前端多端页面到微服务骨架的 **Design-to-Code** 与 **Prototype-to-Product** 流水线；目标系统采用 **微前端 + 多端统一 + 微服务 + BFF** 的全端全栈架构，依托云原生基础设施与 Monorepo 工程协同，显著压缩企业级系统的搭建周期。
+融合不等于边界消失：服务侧依然要写业务逻辑、事务、鉴权；前端依然要写页面、交互、状态管理。契约负责"什么是对的"，各端负责"把它实现出来"。
 
-### 传统开发 vs. AI 全栈融合体
+## 三、传统开发模式 vs 契约驱动全栈式开发
 
-| 层 | 传统开发 | AI 全栈融合体 | 核心差异 |
+| 维度 | 传统开发模式 | 契约驱动全栈式开发 |
+| --- | --- | --- |
+| 接口定义载体 | Controller 代码 + 手写 Swagger 注解，容易漂移 | `spec/` 下的 OpenAPI YAML，唯一、机器可读 |
+| 前后端对齐时机 | 联调阶段，问题暴露在后期 | 契约评审通过即对齐，可并行开发 |
+| 类型一致性 | 人工维护 interface / DTO | 同源生成，编译期校验 |
+| 变更传播 | 人工沟通，遗漏即事故 | 编译器强制执行，CI 检测漂移 |
+| 文档状态 | 常与代码不同步 | 文档即契约，永远一致 |
+| 多端消费 | 每端手写请求层和类型 | 一份 spec 生成多端类型 |
+| 回归风险 | 运行时才暴露 | 风险左移到编译期 |
+| 适用规模 | 单人项目、小团队 | 多团队、多端、接口频繁演进 |
+
+以"给电影条目增加 `doubanScore` 字段"为例——
+
+- 传统模式：改 DTO → 更新注解（可能忘）→ 通知前端 → 手改 interface → 联调发现字段名写错 → 再改 → 各端再改一遍。
+- 契约模式：改 `spec/movie/openapi/movie.yaml` → 重新生成 → Java / TS 编译报错 → 按错误提示适配 → CI 校验生成物 → 提交，无联调环节。
+
+契约模式不是银弹：它解决的是接口边界的一致性与协调成本，不减少业务实现工作量。契约本身设计草率，生成的只是一致但错误的代码。
+
+## 四、业务域映射（豆瓣电影首页）
+
+| 首页区块 | 契约模块 | 微服务 | 关键接口 |
 | --- | --- | --- | --- |
-| 🎨 产品设计层 | 设计师出图，开发照着还原，常有色差 | 设计稿丢给 AI，直接出多端页面 | 设计稿直接变代码，不用人工翻译 |
-| ⚙️ 工程实现层 | 前后端各写各的，接口靠口头同步 | 接口契约定好，代码自动生成 | 接口一改，前后端一起更新，不怕对不上 |
-| 🚀 交付流水线层 | 各跑各的流水线，问题靠联调发现 | 自动测试 + 只构建改动部分 | 集成问题在提交时就暴露，不等上线 |
-| 🏗️ 目标架构层 | 每个端建一套系统，重复造轮子 | 一套微服务撑起所有端 | 写一次业务逻辑，Web、App、小程序都能用 |
-| ☁️ 基础设施层 | 手动装环境、手动扩容 | 容器自动部署、自动伸缩 | 环境配置写进代码，哪台机器跑都一样 |
-| 🧩 工程协同层 | 代码分好几个仓库，来回搬运 | 所有代码一个仓库统一管理 | 改一处，前后端一起生效，不用发三次版 |
+| 正在热映 / 即将上映 | `spec/chart` | `bieyuan-chart` | `GET /charts/now_playing`、`GET /charts/coming_soon` |
+| 最近热门电影（分类 Tab） | `spec/movie` | `bieyuan-movie` | `GET /movies?category=&region=` |
+| 最近热门电视剧（分类 Tab） | `spec/tv` | `bieyuan-tv` | `GET /tv?category=&sort=` |
+| 最受欢迎的影评 | `spec/review` | `bieyuan-review` | `GET /reviews/best` |
+| 年度榜单 | `spec/chart` | `bieyuan-chart` | `GET /charts/annual_2025` |
+| 用户想看 / 看过 | `spec/collection` | `bieyuan-collection` | `GET /me/collections` |
 
----
+## 五、完整目录结构
 
-## 🔊 支持多端
+```
+bieyuan-platform/
+│
+├── spec/                                      ✅ 唯一事实来源（人工维护）
+│   ├── redocly.yaml                           契约 lint 配置
+│   ├── _shared/openapi/problem-details.yaml   RFC 7807 统一错误
+│   ├── movie/openapi/movie.yaml               电影条目、详情、搜索
+│   ├── review/openapi/review.yaml             短评、长评、评分
+│   ├── chart/openapi/chart.yaml               正在热映、即将上映、热门榜单
+│   ├── tv/openapi/tv.yaml                     ★ 电视剧条目与分类
+│   └── collection/openapi/collection.yaml     用户"想看/看过"、片单
+│
+├── services/                                  Spring Cloud 微服务 (bieyuan-Cloud 结构，纯 Boot3 体系)
+│   ├── pom.xml                                  com.bieyuan:BieYuan-backend，Boot 3.2.10 + Spring Cloud Alibaba，Java 17
+│   ├── bieyuan-gateway/                         网关 8080：路由前缀与各契约 servers.url 对齐
+│   ├── bieyuan-auth/                            认证 9200（/login /captchaImage /getInfo /getRouters，RuoYi 风格）
+│   ├── bieyuan-api/                             Feign 远程接口
+│   ├── bieyuan-common/                          公共响应/工具
+│   ├── bieyuan-modules/
+│   │   ├── bieyuan-system/  ★ 9206 用户/角色/菜单（接口形态对齐若依 /system/user/*）
+│   │   ├── bieyuan-gen/     bieyuan-job/    bieyuan-file/
+│   │   ├── bieyuan-movie/   ★ api/ ❌生成 · controller/ service/ ✅ · test/ ✅含契约一致性测试
+│   │   ├── bieyuan-review/  ★
+│   │   ├── bieyuan-chart/   ★
+│   │   ├── bieyuan-tv/      ★
+│   │   └── bieyuan-collection/ ★
+│   └── bieyuan-visual/
+│
+│   # 注意：services 下只保留微服务 Boot3 体系；RuoYi-Vue 单体源码保持在仓库外，
+│   # 业务实现"参考若依"但不引入其代码，禁止混入单体模块
+│
+├── packages/                                  ✅ 跨 app 共享的前端包
+│   ├── contract/                              ❌ 生成的 TS 类型（跨端共享）
+│   │   ├── movie/  review/  chart/  tv/  collection/
+│   └── ui/                                    ✅ 共享 Vue 组件
+│
+├── apps/                                      ✅ 所有可独立运行的应用
+│   ├── bieyuan_admin/                         Vue3 + Vite（bieyuan-Cloud-Vue3 结构）
+│   │   ├── src/api/                           ❌ orval 生成
+│   │   ├── src/views/                         ✅ 手写页面（含 __tests__/ Vitest + MSW）
+│   │   ├── e2e/                               ✅ Playwright E2E
+│   │   └── ai-tests/                          🤖 AI 生成的测试草稿（人审后合入）
+│   ├── bieyuan_desktop/                       Electron 桌面端（复用 admin 页面）
+│   ├── bieyuan_rn/                            React Native（Expo，引用 @bieyuan/contract）
+│   ├── bieyuan_flutter/                       Flutter（lib/api 由 dart 模板生成）
+│   ├── bieyuan_uniapp/                        UniApp 跨端（含 legacy-wechat 原小程序）
+│   └── bieyuan_kmp/                           Kotlin Multiplatform
+│
+├── deploy/                                    ✅ 部署配置（人工维护）
+│   ├── bt/                                    宝塔一键部署（deploy.config.js 多环境 + deploy.sh + deploy.mjs）
+│   ├── helm/                                  Helm charts（服务与前端）
+│   ├── k8s/                                   Kustomize overlays（staging / prod）
+│   ├── argocd/                                Argo CD Application / ApplicationSet
+│   └── policies/                              🤖 OPA / Kyverno 策略（部署门禁）
+│
+├── scripts/
+│   ├── gen-services.sh                        服务层契约生成
+│   ├── gen-frontend.sh                        redocly lint + orval / dart / kotlin 生成
+│   ├── test-contract.sh                       ✅ 契约 lint + 破坏性变更检测
+│   ├── ai-test-generate.sh                    🤖 从 spec 触发 AI 生成测试草稿
+│   ├── ai-test-gate.sh                        🤖 AI 测试质量门禁（断言强度/契约一致性）
+│   ├── ai-deploy-plan.sh                      🤖 AI 生成部署计划（影响分析 + 回滚预案）
+│   └── ai-deploy-gate.sh                      🤖 部署门禁（契约漂移 + 策略 + 金丝雀阈值）
+│
+├── pnpm-workspace.yaml
+├── docker-compose.yml
+└── README.md
+```
 
-> 全部方案均深度整合了 AI 编程助手 Skill 规范库，设计稿/原型 → AI 生成各端页面代码，多端统一由同一融合体输出。
+## 六、各端契约消费方式
 
-| 端 | 技术栈 | 编辑器 |
+| 端 | 方式 |
+| --- | --- |
+| Spring Cloud 服务 | `openapi-generator-maven-plugin` 从 `spec/` 生成接口与 DTO，Controller 实现生成的接口，契约变更后 Java 编译立即报错 |
+| Vue3 Web / Electron / UniApp | `orval` 生成 `vue-query` composables 与 TS 类型，类型输出至 `packages/contract` 共享包 |
+| React Native | 直接依赖 `@bieyuan/contract` 的 TS 类型，请求层自行封装（fetch / axios） |
+| Flutter | `openapi-generator` 的 Dart 模板从同一份 `spec/` 生成模型与客户端至 `lib/api/` |
+| Kotlin Multiplatform | Kotlin 模板生成共享网络层至 `shared/commonMain`，Android/iOS 宿主复用 |
+| 公共护栏 | `redocly` 做契约 lint，CI 检测生成物漂移，不一致即流水线失败 |
+
+## 七、自动化 AI 测试
+
+AI 测试的定位：**以契约为真值基准，把测试生成从手工劳动变成可审查的流水线工序**。AI 负责产能，契约负责正确性，人负责对不确定的部分做出裁决。
+
+AI 生成的测试存在"假通过"风险（覆盖率高但断言空洞、oracle 幻觉）。契约恰好提供 AI 缺失的东西：一份机器可读的、经过评审的"正确答案"。
+
+**四层测试体系中 AI 的分工**：
+
+| 层级 | AI 的角色 | 契约如何参与 | 人做什么 |
+| --- | --- | --- | --- |
+| 契约层 | 不适用（人维护） | `redocly lint` + `oasdiff` 破坏性变更检测 | 评审契约变更 |
+| 服务端 | 从 spec 生成契约一致性测试和单测草稿 | `swagger-request-validator` 用 spec 校验响应 | 审查断言覆盖，补边界场景 |
+| 前端 | 从 spec + 组件描述生成组件测试和 E2E | orval 生成的 MSW mock 与契约同源 | 剔除"假通过"场景 |
+| 端到端 | 从用户故事 + 契约生成 Playwright 场景 | `operationId` 和状态码作为断言锚点 | 抽检高风险流程 |
+
+**质量门禁（三道）**：
+
+1. **契约一致性** — 断言必须以 spec 中的 Schema / 状态码 / operationId 为依据，偏离即拒绝合入。
+2. **断言强度** — 只调用不断言、变异测试得分低于阈值（参考 0.79）的标记为弱断言，要求补充。
+3. **人审裁决** — 高风险路径（支付、权限、数据删除）必须指定人员签字，未签字不可合入。
+
+工作流：改 `spec/` → `ai-test-generate.sh` 生成草稿（落在 `apps/*/ai-tests/`）→ `ai-test-gate.sh` 过滤 → 人审高风险用例 → 移入正式测试目录，CI 全量运行。**契约驱动、AI 加速、人兜底**。
+
+## 八、自动化 AI 部署
+
+AI 部署回答的是"敢不敢发"。前提是 **AI 的自主性被约束在明确的治理边界内**——没有边界的 AI 部署，加速的是事故，不是交付。
+
+**契约是 AI 部署的"运行边界"**：部署流水线从 `spec/` 的 diff 中推导哪些服务需要重新部署、哪些端需要重新打包、是否存在破坏性变更。契约变更本身，就是部署计划的起点。
+
+**部署 Agent 分层（自主权随风险升高而递减）**：
+
+| 层级 | AI 做什么 | 自主程度 |
 | --- | --- | --- |
-| **Web 前端** | Vue3 + Pinia + Vite + TS + Element Plus | VSCode |
-| **移动端方案 1** | Uniapp + Vue3 + Pinia + Vite + TS | VSCode |
-| **移动端方案 2** | Flutter + GetX | VSCode |
-| **移动端方案 3** | ReactNative + Expo | VSCode |
-| **小程序端** | Uniapp + Vue3 + Pinia + Vite + TS（微信/支付宝/抖音小程序） | VSCode |
-| **桌面端** | Electron + Vue3 + Pinia + Vite + TS + Element Plus | VSCode |
+| 变更分析 | 读 spec diff，识别受影响服务/客户端，标记破坏性变更 | 全自主 |
+| 部署计划 | 生成部署顺序、金丝雀策略、回滚预案与影响报告 | 全自主，计划需人审 |
+| 执行与观察 | staging 金丝雀发布，监控指标越界自动回滚 | 有界自主（金丝雀窗口内） |
+| 生产发布 | 生成发布建议与证据链 | 仅建议，**人执行最终批准** |
 
-## 📁 目录结构（双构建系统并存）
+**部署门禁（四道）**：契约漂移（spec 与生成物/运行时契约一致）、策略合规（OPA / Kyverno）、金丝雀阈值（错误率 / P99 / 契约测试通过率）、人审签字（生产发布、数据迁移、权限变更）。
 
-```text
-wit-fusion/
-├── pnpm-workspace.yaml          # 前端与共享包
-├── nx.json                       # 跨 JS / Gradle 的项目图与任务编排
-├── apps/                         # 前端：微前端基座、移动端、桌面端、小程序
-│   ├── web-shell/                # 微前端基座
-│   ├── web-sub-app-*/            # 微应用
-│   ├── mobile/
-│   ├── desktop/
-│   └── miniapp/
-├── services/                     # 后端：Spring Cloud 微服务
-│   ├── pom.xml                   # 或 settings.gradle（父 POM / 多模块聚合）
-│   ├── user-service/
-│   ├── order-service/
-│   └── gateway/
-├── contracts/                    # 契约层：OpenAPI 规范（单一事实来源）
-│   ├── user-api.yaml
-│   └── order-api.yaml
-└── packages/                     # 跨端共享（TS）
-    ├── api-client/               # 由 contracts 生成的类型化客户端
-    ├── ui/
-    ├── types/                    # 由 contracts 生成的共享类型
-    └── config/
-```
+多端部署：AI 从契约 diff 判断"哪些端需要重新构建"，生成各端流水线配置（Electron 三平台 / RN Android+iOS / Flutter / UniApp），产物就绪后协调发布顺序，最终以 GitOps（Argo CD / Kargo）作为执行与审计层。
 
-> **全端 AI 驱动的三态协同联调**：前端、后端与数据库在同一契约与同一代码视图中，由 AI 同步生成、同步变更、同步验证。
-
-#### 三态如何"同时协作联调"
-
-| 态 | 传统联调 | AI 驱动三态协同 |
-| --- | --- | --- |
-| **数据态（数据库）** | 后端先建表，前端不知道字段，等接口文档 | Schema 变更即触发下游：AI 同步更新实体、DTO、契约、前端类型 |
-| **后端态（Spring Cloud）** | Controller 写完再补文档，文档常滞后 | 契约由 Schema 派生，后端实现与契约同一次生成/修改 |
-| **前端态（多端）** | 手写接口类型，字段对不上靠联调发现 | 类型由契约生成，Schema 改字段 → 前端编译期报错 |
-| **联调时机** | 三方代码都写完，进测试环境联调 | 提交前在 Monorepo 内完成一致性验证，联调前移 |
-| **联调验证** | 人工点页面、看日志、对字段 | 契约测试 + Schema 迁移测试 + E2E 自动验证 |
-
-> **关键变化**：联调不再是"三个人约时间对接口"，而是 AI 在一次任务中把三态改完，流水线自动验证三态一致。人只需要审查 AI 的变更，而不是充当三态之间的"人肉同步器"。
-
-#### 技术落点：三态之间的两条链
-
-- **链一：Schema → 后端 → 契约** —— 数据库迁移脚本（Flyway/Liquibase）或 ORM 实体变更 → AI 同步生成/修改 Spring 实体、DTO、Repository、Controller → 由 springdoc-openapi 或契约优先方式产出 OpenAPI。
-- **链二：契约 → 前端类型与调用** —— OpenAPI 契约 → openapi-typescript / orval 生成 TS 类型与 API 客户端 → 多端（Web、移动端、小程序、桌面端）统一消费 → 编译期暴露字段不一致。
-
-AI 的执行闭环：**改 Schema → 改 Java 实体与 DTO → 更新契约 → 重新 codegen → 修复前端编译错误 → 跑契约测试与迁移测试 → 一次提交**。这条闭环在 Monorepo 中才能成立——三态代码、迁移脚本、契约文件、生成产物都在同一工作区，AI 拥有完整上下文。
-
-## 🔊 安装说明
-
-> 本项目是一个**前后端一体化全栈体系**，不仅包含前端多端应用，还包含 Spring Cloud 微服务后端，部署时需前后端同时部署。
->
-> 后端采用 **Spring Cloud 标准架构若依管理系统**：<https://doc.ruoyi.vip/>
+## 九、快速开始
 
 ```bash
-# ========== 环境准备（前端） ==========
-# win10 安装 node：node-v20.19.1-x64.msi(https://nodejs.org/download/release/v20.19.1/node-v20.19.1-x64.msi)
-# css 编译时格式校验：stylelint（必须安装）
-# vue3 Ts 格式化：Vue - Official（必须安装）
-# import 引入自动补全：Auto Import（必须安装）
-# 自动补全 html 标签：Auto Close Tag（推荐安装）
-# 自动重命名 html 标签：Auto Rename Tag（推荐安装）
-# 查看你引入的依赖模块大小：Import Cost（可不安装）
-# 查看查看 git 提交历史：Git History（可不安装）
+# 1. 启动基础设施（nacos / redis；MySQL 使用远程库，地址见环境变量）
+docker compose up -d
 
-# ========== 克隆项目 ==========
-git clone https://github.com/wituijs/wit-fusion.git
+# 2. 安装前端依赖（pnpm workspace）
+pnpm install --filter "BieYuan-admin" --filter "@BieYuan/contract" --filter "@BieYuan/ui"
 
-# ========== 安装包管理器与镜像 ==========
-npm install -g pnpm                                  # 安装 pnpm
-npm install -g cnpm --registry=https://registry.npmmirror.com  # 安装淘宝镜像
-npm install -g yarn                                  # 安装 yarn
+# 3. 后端契约生成 + 编译
+./scripts/gen-services.sh
 
-npm config get registry                              # 查看当前 npm 源
-npm set registry https://registry.npmmirror.com/     # 设置 npm 源
-pnpm config get registry                             # 查看当前 pnpm 源
-pnpm set config registry https://registry.npmmirror.com/  # 设置 pnpm 源
-yarn config get registry                             # 查看当前 yarn 源
-yarn config set registry https://registry.npmmirror.com/  # 设置 yarn 源
+# 4. 前端与多端契约生成
+./scripts/gen-frontend.sh
 
-# ========== 安装依赖与运行 ==========
-pnpm i                                               # 安装依赖（pnpm、yarn、cnpm、npm 均可，推荐用 pnpm 或 cnpm）
-npm run dev                                          # 本地开发
-npm run build                                        # 生产打包
-
-# ========== 缓存管理 ==========
-npm config get cache                                 # npm 查看缓存路径
-npm cache clean --force                              # npm 删除缓存
-pnpm store path                                      # pnpm 查看缓存路径
-pnpm store prune                                     # pnpm 删除缓存
-yarn cache dir                                       # yarn 查看缓存路径
-yarn cache clean                                     # yarn 删除缓存
+# 5. 启动 Web 主应用
+pnpm --filter BieYuan-admin dev
 ```
 
-### 后端部署（Spring Cloud 微服务）
+数据库连接通过环境变量注入（`MYSQL_HOST / MYSQL_PORT / MYSQL_DATABASE / MYSQL_USER / MYSQL_PASSWORD`），地址与密码不写入仓库，使用本地 `.env` 配置。数据库执行 ry.sql 初始化表结构（RuoYi 全套 sys_* 表）。
+
+### 本机联调补充（Windows）
+
+- 依赖环境：Maven 3.8+、JDK 17、Nacos（standalone 8848）、Redis（6379）。
+- PowerShell 5 注意：`-D` JVM/Maven 参数需加引号；不支持 `&&`。
+- 网关路由改动后需重新 `mvn package` 并重启（jar 内打包的是旧配置）。### 一键部署与本地起服务（scripts/deploy.mjs）
+
+统一入口 `scripts/deploy.mjs`，同时负责**本地起后端**（`dev:be:*`）与**远程部署**（`ship:fe:*` / `ship:be:*`）。部署段（fe/be）从 pnpm 的 `npm_lifecycle_event`（即 script 名 `ship:fe:prod` 等）自动解析，命令只传环境名：
 
 ```bash
-# ========== 环境准备（后端） ==========
-# JDK 17+、Maven 3.8+、MySQL 8.0、Redis 6+、Nacos 2.x（注册中心与配置中心）
+# ── 本地起后端（连对应环境的 nacos/redis，只启动本地 jar）──
+pnpm dev:be:dev        # 本地开发环境：本地 Redis/Nacos + 本地 jar（不连远程）
+pnpm dev:be:test
+pnpm dev:be:prod
 
-# ========== 拉取并初始化 ==========
-git clone <后端仓库地址>                              # 拉取后端工程（Gradle 多模块）
-# 在 MySQL 中执行 sql/ 目录下的初始化脚本
-# 在 Nacos 控制台导入 config/ 目录下的配置文件
+# ── 部署后端（be）──
+pnpm ship:be:dev       # 开发环境全部 11 个后端服务
+pnpm ship:be:test
+pnpm ship:be:prod      # 生产环境全部后端
+pnpm ship:be:prod system        # 生产环境只部署 system
+pnpm ship:be:prod gateway auth  # 生产环境指定服务
 
-# ========== 本地开发 ==========
-# 先启动基础服务：MySQL、Redis、Nacos
-# 按 order：gateway -> auth -> system 等业务模块依次启动
+# ── 部署前端（fe）──
+pnpm ship:fe:prod                   # 全部前端（by-demo-main + member，自动先子应用后宿主）
+pnpm ship:fe:prod by-demo-main      # 只部署宿主前端
 
-# ========== 生产部署 ==========
-mvn clean package -DskipTests                        # Maven 打包（或 gradle bootJar）
-# 各微服务以 jar 包形式部署，网关统一对外暴露
-# 推荐：Docker 镜像化 + Kubernetes 编排（含健康检查、弹性伸缩、滚动更新）
+# ── 跳过构建（产物已存在，秒级部署）──
+$env:SKIP_BUILD='1'; pnpm ship:be:prod system    # PowerShell
+SKIP_BUILD=1 pnpm ship:fe:prod by-demo-main      # bash
 ```
 
-#### 标准微服务部署方案
+- **模式判断**：script 名以 `dev:` 开头 → 本地起服务模式；`ship:` 开头 → 部署模式。部署段从 script 名里的 `:fe` / `:be` 解析（裸跑 `node scripts/deploy.mjs` 时缺省 `be`，也兼容显式传 `fe|be|all`，`all` 可前后端目标混搭）。dev 模式下环境名为 `dev`（或 `local`）走**本地开发**（本地 Redis/Nacos + 本地 jar），`test`/`prod` 才连对应远程环境的 nacos/redis。
+- **环境参数**：命令尾部 `dev/test/prod`；环境缺省 prod。带目标只部署所列目标，不带部署该段全部。后端目标用服务名（gateway/auth/system/movie/tv/chart/review/collection/file/job/gen），前端目标用应用名（`by-demo-main` / `by-demo-member-management`）。
+- **配置**：`deploy/bt/deploy.config.js`（gitignore 不入库，模板见 `deploy.config.example.js`）。每个环境独立配置：服务器 IP / SSH 密码 / 部署目录 / 数据库连接 / Nacos / Redis / JVM 内存；前端站点在 `apps` 块配置（构建命令 / 产物目录 / 服务器目录 / 域名）。**桌面端（bieyuan_desktop）与 App 不走 ship 部署**。nacos/redis 填服务器公网 IP（本地 dev:be:prod 可直连，需放行 8848/6379）。
+- **自动流程**：后端 = Maven 构建 → 收集 jar → SSH 上传（密码方式走 plink/pscp，需装 PuTTY；配 ssh key 则走原生 ssh/scp）→ 远端生成 env.sh（凭据注入，不落 git）→ 重启 → 逐端口健康检查；前端 = 本地构建 → tar 打包上传解压 → （配了 domain 时）生成静态站 nginx conf 上传，需在宝塔启用并 reload。
+- **注意**：`pnpm deploy` 是 pnpm 内置保留字不可用，部署命令为 `pnpm ship`。
+- **服务管理方式**：服务以 `nohup` 进程运行，**不注册到宝塔「Java 项目」面板**（避免与脚本 kill/重启逻辑冲突）。状态查看在服务器终端执行 `jps -l | grep bieyuan` 或 `ss -tlnp | grep 8080`，日志在远端部署目录 `logs/<服务名>.log`。
 
-后端基于若依 RuoYi-Cloud 标准微服务架构，完整部署文档参考官方手册：<https://doc.ruoyi.vip/ruoyi-cloud/>
+### 服务器手动部署（备用）
 
-标准部署步骤：
+把 `deploy/bt/` 下的 `deploy.sh`、`jars/` 上传到服务器（如 `/www/wwwroot/bieyuan-deploy`），并手动创建同目录 `env.sh`（格式参考 `deploy.mjs` 生成逻辑，含 `MYSQL_HOST/PORT/NAME/USER/PASSWORD`、`NACOS_ADDR` 等）：
 
 ```bash
-# 1. 启动基础服务（MySQL、Redis、Nacos）
-#    可用上方 docker-compose.yml 一键拉起
-
-# 2. 初始化数据库
-#    执行 sql/ry-cloud/ry_config_*.sql（Nacos 配置库）
-#    执行 sql/ry-cloud/ry_*.sql（业务库）
-
-# 3. 导入 Nacos 配置
-#    将 sql/ry-cloud/ry_config_*.sql 中的配置导入 Nacos 控制台
-#    修改 application-dev.yml 中的 MySQL/Redis 连接信息
-
-# 4. 打包
-mvn clean package -DskipTests
-
-# 5. 按顺序启动服务
-#    Nacos -> 网关(gateway) -> 认证(auth) -> 系统(system) -> 其他业务模块
+cd /www/wwwroot/bieyuan-deploy
+chmod +x deploy.sh && chmod 600 env.sh
+./deploy.sh                       # 全部服务
+./deploy.sh gateway auth system   # 仅指定服务
 ```
 
-#### 基础组件版本推荐
+服务器前置条件：JDK 17、Nacos（standalone）、Redis、MySQL。
 
-| 组件 | 推荐版本 | 说明 |
-| --- | --- | --- |
-| JDK | 17 / 21（LTS） | Spring Cloud 2023.x 要求 JDK 17+ |
-| Maven | 3.8+ | 或使用 Gradle 8.x 多模块构建 |
-| MySQL | 8.0+ | 主从可选，按业务量决定 |
-| Redis | 6.2+ / 7.x | 缓存、分布式锁、token 存储 |
-| Nacos | 2.2+ | 注册中心 + 配置中心，建议集群部署 |
-| Sentinel | 1.8+ | 流控降级（按需） |
+### 前端部署（宝塔静态站点）
 
-#### Docker Compose 一键启动基础服务
-
-```yaml
-# docker-compose.yml —— 本地/测试环境快速拉起 MySQL + Redis + Nacos
-version: "3.8"
-services:
-  mysql:
-    image: mysql:8.0
-    environment:
-      MYSQL_ROOT_PASSWORD: root123
-    ports: ["3306:3306"]
-    volumes:
-      - ./sql:/docker-entrypoint-initdb.d   # 首次启动自动执行初始化脚本
-  redis:
-    image: redis:7
-    ports: ["6379:6379"]
-  nacos:
-    image: nacos/nacos-server:v2.2.3
-    environment:
-      MODE: standalone
-    ports: ["8848:8848", "9848:9848"]
-```
+前端采用「同域静态站点 + `/prod-api/` 反代」方案规避 CORS，主应用部署在 `www.bieyuan.cc`：
 
 ```bash
-docker compose up -d                                  # 一键启动基础服务
+pnpm --filter by-demo-main build:pro   # 主应用产物 dist/by-demo-main/
 ```
 
-#### 前端产物托管（Nginx）
+**部署结构**（方案 A）：
 
-```nginx
-server {
-    listen 80;
-    root /usr/share/nginx/html;                       # 前端打包产物（npm run build 输出）
-    index index.html;
+| 项目 | 值 |
+| --- | --- |
+| 站点域名 | `bieyuan.cc`（301 → www）+ `www.bieyuan.cc` |
+| 宝塔站点根目录 | `/www/wwwroot/www.bieyuan.cc/`（纯静态，上传 `dist/by-demo-main/` 全部内容） |
+| 构造产物资源前缀 | `/by-demo-main/`（wujie 微前端约定，构建 base 固定为 `/{应用名}/`，勿改） |
+| API 反代 | `location /prod-api/` → `http://127.0.0.1:8080/`（网关，尾斜杠去前缀） |
+| WebSocket | `location /prod-api/ws/` → `http://127.0.0.1:8080/ws/`（Upgrade 头） |
+| history 回退 | `location / { try_files $uri $uri/ /index.html; }` |
+| 子应用（未部署） | 将来放 `/by-demo-member-management/` 子目录，同域名直接访问 |
 
-    location / {
-        try_files $uri $uri/ /index.html;             # history 路由回退
-    }
+**环境地址**：改 `apps/bieyuan_admin/by-demo-main/.env.production` 后重新构建即可（`VITE_APP_BASE_URL=http://www.bieyuan.cc/prod-api` 等四项），构建时 `packages/by-build` 的 `createConfig` 会自动生成 `preload.js`（base64 写入 window.g），**不要手改产物里的 preload.js**。
 
-    location /api/ {
-        proxy_pass http://gateway:8080/;              # 反向代理到 Spring Cloud 网关
-        proxy_set_header Host $host;
-        proxy_set_header X-Real-IP $remote_addr;
-    }
-}
-```
+**nginx 配置落点**：
 
-## 🔊 启动流程
+- 站点主配置：宝塔面板生成的 vhost 配置（server_name 只留 `www.bieyuan.cc`）
+- nginx conf 由 `scripts/deploy.mjs` 按 `deploy/bt/deploy.config.js` 的 `domain` 字段自动生成并上传（前端静态站 + `/prod-api/` 反代网关 8080），在宝塔 vhost 目录启用即可
+- ⚠️ 宝塔默认的正则 `\.js$` 缓存规则会抢占静态资源，`/by-demo-main/` 映射必须用 `location ^~` 提升优先级，否则 JS 请求 404 兜底成 HTML 报 MIME 错误
+- ⚠️ PWA 已关闭（`packages/by-core/config/build.ts` `enablePwa: false`）：http 部署下 Service Worker 无法注册，且 vite.config 未把 enablePwa 透传给 VitePWA 插件会产生 `virtual:pwa-register` 裸导入线上报错
 
-了解整个框架的工作流程，会对我们以后开发有很大的帮助，以下是框架访问一个网页的工作流程，逻辑代码 `src/wit/plugins/permissions.js`。
 
-![路由守卫权限流程图](https://www.wit-ui.com/flowchart.svg)
 
-- 网站启动后，会加载全局配置
-- 用户访问一个页面（如：`/index`）后，会验证是否有 token，没有会跳转到 `/login` 页面
-- 持有 token 后，会通过 `/userInfo` 接口获取用户信息（包含：用户名、头像、guard）
-- 根据全局配置，选择前端导出路由或者后端导出路由，根据用户 roles 和 ability 过滤，放入 vue router
-- 打开 `/index` 页面
+- `deploy.config.js`、`env.sh`、`jars/`、`bieyuan-deploy.zip` 均已 gitignore，严禁入库
+- 开源前务必更换服务器 SSH 密码与数据库密码
+- 前端生产 API 地址：修改 `public/preload.js` 中 base64 编码的 baseURL 指向网关地址
 
-## 🔊 项目开发必要接口
+## 十、图例说明
 
-本项目需要三个必要的接口，联调前务必保证这登录接口、用户信息接口、退出接口无问题，请注意 `application/x-www-form-urlencoded;charset=UTF-8` 与 `application/json;charset=UTF-8` 请求的区别，具体可在 `src/config/setting.config.ts` 中配置。
-
-> 注意：除登录接口外其他接口连接后端后携带 token，格式如下 `Authorization: Bearer admin-token-24ba1FFF-AcC8-f0AE-ECea-A1EE12d712Ae`（后端在登陆时返回给你的 token 字符串）。
-
-### 登录接口 `/login`（post 请求）
-
-application/json;charset=UTF-8 请求参数（默认格式）：
-
-```json
-{
-  "username": "admin",
-  "password": "123456"
-}
-```
-
-返回格式（必须严格按照此格式，不能为空。这里返回的 token 会在今后所有的接口中自动通过 headers 的 Authorization 携带到后端，后端注意接收并处理跨域问题）：
-
-```json
-{
-  "code": 200,
-  "msg": "success",
-  "data": {
-    "token": "admin-accessToken-xxxxxx"
-  }
-}
-```
-
-### 用户信息接口 `/userInfo`（get 请求）
-
-此接口默认会通过 headers 将 Authorization（token）传递到后端，后端根据 headers 判断用户所包含的权限，并返回相应的数据即可。
-
-返回格式（必须严格按照此格式，不能为空）。[rbac 文档](https://auth0.com/docs/manage-users/access-control/sample-use-cases-role-based-access-control)：
-
-```json
-{
-  "code": 200,
-  "msg": "success",
-  "data": {
-    "username": "admin",
-    "roles": ["Admin"],
-    "permissions": ["read:system", "write:system", "delete:system"],
-    "avatar": "https://i.gtimg.cn/club/item/face/img/2/16022_100.gif"
-  }
-}
-```
-
-### 退出接口 `/logout`（get 请求）
-
-此接口默认会通过 headers 将 Authorization（token）传递到后端，后端根据 headers 判断用户所包含的权限，退出对应的账号即可。
-
-返回格式：
-
-```json
-{
-  "code": 200,
-  "msg": "success"
-}
-```
-
-- 其余可配置关闭的接口，如顶部的搜索、通知接口请自行查看 `mock/controller` 下的示例
-- 接口风格将都是 restful 的规范
-
-## 🔊 前端请求示例
-
-> 强烈建议：所有请求放到 `src/api` 文件夹下。
-
-post 请求示例：
-
-```ts
-import request from "@/utils/request";
-
-export function getList(data) {
-  return request({
-    url: "/table/list",
-    method: "post",
-    data,
-  });
-}
-```
-
-get 请求示例：
-
-```ts
-import request from "@/utils/request";
-
-export function getList(params) {
-  return request({
-    url: "/table/list",
-    method: "get",
-    params,
-  });
-}
-```
-
-## 🔊 前端请求约定
-
-- 请求中会在 headers 中自动传入 token，格式如下 `Authorization: Bearer admin-token-24ba1FFF-AcC8-f0AE-ECea-A1EE12d712Ae`（后端在登陆时返回给你的 token 字符串）
-
-表格中请求参数约定：
-
-```json
-{
-  "pageNum": 1, // 页数
-  "pageSize": 10 // 每页条数
-}
-```
-
-restful 的规范，后端返回 JSON 数据的约定：
-
-```json
-{
-  "code": 200, // 成功的状态码
-  "msg": "success", // 提示信息
-  "data": {
-    "list": [{}, {}, {}], // 返回数组
-    "total": 238 // 总条数（表格中用到，其它接口可以不返回）
-  }
-}
-```
-
-## 🔊 后端返回 code 的约定
-
-常用的 code：**200-正常 500-错误提示用 401-回到登录页用 402-刷新 token 用**
-
-```text
-200: '服务器成功返回请求数据', // 常用
-201: '新建或修改数据成功',
-202: '一个请求已经进入后台排队(异步任务)',
-204: '删除数据成功',
-400: '发出信息有误',
-401: '用户没有权限(令牌失效、用户名、密码错误、登录过期)', // 常用
-402: '令牌过期', // 常用
-403: '用户得到授权，但是访问是被禁止的',
-404: '访问资源不存在',
-406: '请求格式不可得',
-410: '请求资源被永久删除，且不会被看到',
-500: '服务器发生错误', // 常用
-502: '网关错误',
-503: '服务不可用，服务器暂时过载或维护',
-504: '网关超时',
-```
-
-## 🔊 tsconfig.json 详解
-
-```jsonc
-"incremental": true,               // TS编译器在第一次编译之后会生成一个存储编译信息的文件，第二次编译会在第一次的基础上进行增量编译，可以提高编译的速度
-"tsBuildInfoFile": "./buildFile",  // 增量编译文件的存储位置
-"diagnostics": true,               // 打印诊断信息
-"target": "ES5",                   // 目标语言的版本
-"module": "CommonJS",              // 生成代码的模板标准
-                                   // 默认值 target === "es3" or "es5" ? "commonjs" : "es6"
-"outFile": "./app.js",             // 将多个相互依赖的文件生成一个文件，可以用在AMD模块中，
-                                   // 即开启时应设置"module": "AMD",
-                                   // target 为 es6 时: ["dom", "es6", "dom.iterable", "scripthost"]
-"allowJS": true,                   // 允许编译器编译JS，JSX文件
-"checkJs": true,                   // 允许在JS文件中报错，通常与allowJS一起使用
-"outDir": "./dist",                // 指定输出目录
-"rootDir": "./",                   // 指定输出文件目录(用于输出)，用于控制输出目录结构
-"declaration": true,               // 生成声明文件，开启后会自动生成声明文件
-"declarationDir": "./file",        // 指定生成声明文件存放目录
-"emitDeclarationOnly": true,       // 只生成声明文件，而不会生成js文件
-"sourceMap": true,                 // 生成目标文件的sourceMap文件
-"inlineSourceMap": true,           // 生成目标文件的inline SourceMap，inline SourceMap会包含在生成的js文件中
-"declarationMap": true,            // 为声明文件生成sourceMap
-"typeRoots": [],                   // 声明文件目录，默认时node_modules/@types
-"types": [],                       // 加载的声明文件包
-                                   // 如果指定了某个值，她会在 typeRoots 下找这个包，找到了就只加载这个包
-"removeComments": true,            // 删除注释
-"noEmit": true,                    // 不输出文件,即编译后不会生成任何js文件
-"noEmitOnError": true,             // 发送错误时不输出任何文件
-"noEmitHelpers": true,             // 不生成helper函数，减小体积，需要额外安装，常配合importHelpers一起使用
-"importHelpers": true,             // 通过tslib引入helper函数，文件必须是模块
-"downlevelIteration": true,        // 降级遍历器实现，如果目标源是es3/5，那么遍历器会有降级的实现
-"strict": true,                    // 开启所有严格的类型检查
-"alwaysStrict": true,              // 在代码中注入'use strict'
-"noImplicitAny": true,             // 不允许隐式的any类型
-"strictNullChecks": true,          // 不允许把null、undefined赋值给其他类型的变量
-"strictFunctionTypes": true,       // 不允许函数参数双向协变
-"strictPropertyInitialization": true, // 类的实例属性必须初始化
-"strictBindCallApply": true,       // 严格的bind/call/apply检查
-"noImplicitThis": true,            // 不允许this有隐式的any类型
-"noUnusedLocals": true,            // 检查只声明、未使用的局部变量(只提示不报错)
-"noUnusedParameters": true,        // 检查未使用的函数参数(只提示不报错)
-"noFallthroughCasesInSwitch": true, // 防止switch语句贯穿(即如果没有break语句后面不会执行)
-"noImplicitReturns": true,         // 每个分支都会有返回值
-"esModuleInterop": true,           // 允许export=导出，由import from 导入
-"allowUmdGlobalAccess": true,      // 允许在模块中全局变量的方式访问umd模块
-"moduleResolution": "node",        // 模块解析策略，ts默认用node的解析策略，即相对的方式导入
-"baseUrl": "./",                   // 解析非相对模块的基地址，默认是当前目录
-"paths": {                         // 路径映射，相对于baseUrl
-  // 如使用jq时不想使用默认版本，而需要手动指定版本，可进行如下配置
-  "jquery": ["node_modules/jquery/dist/jquery.min.js"]
-},
-"rootDirs": ["src", "out"],        // 将多个目录放在一个虚拟目录下，用于运行时，
-                                   // 即编译后引入文件的位置可能发生变化，
-                                   // 这也设置可以虚拟src和out在同一个目录下，不用再去改变路径也不会报错
-"listEmittedFiles": true,          // 打印输出文件
-"listFiles": true,                 // 打印编译的文件(包括引用的声明文件)
-"jsx": "Preserve",                 // 在 .tsx 中支持 JSX ：React 或 Preserve
-"jsxFactory": "",                  // 默认值 React.createElement。jsx 设置为 React 时使用的创建函数
-"lib": [                           // 编译过程中需要引入的库文件的列表
-  "es5",
-  "es2015",
-  "es2016",
-  "es2017",
-  "es2018",
-  "dom"
-]
-// 指定一个匹配列表（属于自动指定该路径下的所有ts相关文件）
-"include": ["src/**/*"],
-// 指定一个排除列表（include的反向操作）
-"exclude": ["demo.ts"],
-// 指定哪些文件使用该配置（属于手动一个个指定文件）
-"files": ["demo.ts"]
-```
-
-## 🔊 提高网站加载速度
-
-nginx 配置：`vim /etc/nginx/nginx.conf`
-
-```nginx
-# 是否启动gzip压缩,on代表启动,off代表开启
-gzip on;
-
-# 需要压缩的常见静态资源
-gzip_types text/plain application/javascript application/x-javascript text/css application/xml text/javascript application/x-httpd-php image/jpeg image/gif image/png;
-
-# 由于nginx的压缩发生在浏览器端而微软的ie6很坑爹,会导致压缩后图片看不见所以该选项是禁止ie6发生压缩
-gzip_disable "MSIE [1-6]\.";
-
-# 如果文件大于1k就启动压缩
-gzip_min_length 1k;
-
-# 以16k为单位,按照原始数据的大小以4倍的方式申请内存空间,一般此项不要修改
-gzip_buffers 4 16k;
-
-# 压缩的等级,数字选择范围是1-9,数字越小压缩的速度越快,消耗cpu就越大
-gzip_comp_level 2;
-
-# 引导的在/etc/nginx/conf.d目录下所有后缀为.conf的子配置文件
-include /etc/nginx/conf.d/*.conf;
-```
-
-修改完后重新校验并加载配置：
-
-```bash
-nginx -t
-nginx -s reload
-```
+- ✅ 人工编辑
+- ❌ 自动生成（禁止手改）
+- ★ 新增模块
+- 🤖 AI 生成 / AI 门禁

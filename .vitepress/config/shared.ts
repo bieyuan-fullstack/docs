@@ -1,4 +1,4 @@
-import { defineConfig, HeadConfig } from "vitepress";
+﻿import { defineConfig, HeadConfig } from "vitepress";
 import { zhSearch } from "./zh";
 import { enSearch } from "./en";
 
@@ -34,7 +34,7 @@ export const slugify = (str: string): string =>
 export const sharedConfig = defineConfig({
   // base: "./",
   outDir: "dist",
-  title: "Wit-ui",
+  title: "莂源",
   appearance: "dark",
 
   markdown: {
@@ -54,8 +54,8 @@ export const sharedConfig = defineConfig({
   },
 
   head: [
-    ["link", { rel: "icon", type: "image/png", href: "/logo.png" }],
-    ["link", { rel: "icon", type: "image/png", href: "/logo.png" }],
+    ["link", { rel: "icon", type: "image/svg+xml", href: "/logo.svg" }],
+    ["link", { rel: "icon", type: "image/svg+xml", href: "/logo.svg" }],
 
     [
       "meta",
@@ -98,14 +98,14 @@ export const sharedConfig = defineConfig({
   ],
 
   themeConfig: {
-    logo: "/logo.png",
+    logo: "/logo.svg",
     outline: [2, 3],
 
     socialLinks: [
       // { icon: 'x', link: 'https://twitter.com/posva' },
       {
         icon: "github",
-        link: "https://github.com/wituijs/docs",
+        link: "https://github.com/bieyuan-fullstack/docs",
       },
       // {
       //   icon: 'discord',
@@ -114,12 +114,12 @@ export const sharedConfig = defineConfig({
     ],
 
     footer: {
-      copyright: "Copyright © 2024 Wit-ui All Rights Reserved",
+      copyright: "Copyright © 2024 莂源 All Rights Reserved",
       message: "湘ICP备2024070110号",
     },
 
     editLink: {
-      pattern: "https://github.com/wituijs/docs",
+      pattern: "https://github.com/bieyuan-fullstack/docs",
       text: "Suggest changes",
     },
 

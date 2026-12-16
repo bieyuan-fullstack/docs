@@ -1,8 +1,8 @@
-import type { DefaultTheme, LocaleSpecificConfig } from 'vitepress'
+﻿import type { DefaultTheme, LocaleSpecificConfig } from 'vitepress'
 
 export const META_URL = ''
-export const META_TITLE = 'Wit-ui Frontend Framework'
-export const META_DESCRIPTION = 'The Wit-ui Frontend Framework you will love'
+export const META_TITLE = 'bieyuan Frontend Framework'
+export const META_DESCRIPTION = 'The bieyuan Frontend Framework you will love'
 // TODO: translation of this
 // 'Intuitive, type safe, light and flexible Store for Vue'
 
@@ -18,7 +18,7 @@ export const enConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
 
   themeConfig: {
     editLink: {
-      pattern: 'https://github.com/wituijs/docs/issues',
+      pattern: 'https://github.com/bieyuan-fullstack/docs/issues',
       text: 'Suggest changes to this page',
     },
 
@@ -42,21 +42,21 @@ export const enConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
         link: '/en/getting-started.html',
         activeMatch: '^/en/getting-started.html',
       },
-      {
-        text: 'Reference Documentation',
-        link: '/en/core-concepts/',
-        activeMatch: '^/en/core-concepts/',
-      },
+      // {
+      //   text: 'Reference Documentation',
+      //   link: '/en/core-concepts/',
+      //   activeMatch: '^/en/core-concepts/',
+      // },
       {
         text: 'Related Links',
         items: [
           {
             text: 'Q&A',
-            link: 'https://github.com/wituijs/docs/issues',
+            link: 'https://github.com/bieyuan-fullstack/docs/issues',
           },
           {
             text: 'Changelog',
-            link: 'https://github.com/wituijs/docs',
+            link: 'https://github.com/bieyuan-fullstack/docs',
           },
         ],
       },
@@ -80,7 +80,7 @@ export const enConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
           text: 'Introduction',
           items: [
             {
-              text: 'What is Wit-ui?',
+              text: 'What is 莂源 (bieyuan)?',
               link: '/en/introduction.html',
             },
             {

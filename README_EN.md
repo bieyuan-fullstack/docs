@@ -1,8 +1,11 @@
 ﻿﻿<p align="center">
-  <img alt="logo" src="https://www.wit-ui.com/logo.png" width="160">
+  <img alt="logo" src="https://www.bieyuan.cc/logo.svg" width="160">
 </p>
 
-<h1 align="center">Wit-ui</h1>
+<h1 align="center">BieYuan Full-Stack Architecture · Contract-Driven Full-Stack Development</h1>
+
+<h3 align="center">One leaf reveals its source; one contract seals its bond.</h3>
+<h3 align="center">As grass buds break the soil, living waters flow.</h3>
 
 <p align="center">
   <strong>AI Full-Stack Build: Contract as Code, Code as Delivery</strong><br>
@@ -10,8 +13,8 @@
 </p>
 
 <p align="center">
-  <a href="https://www.wit-ui.com"><img src="https://img.shields.io/badge/Website-wit--ui.com-4e88f3?logo=googlechrome&logoColor=white" alt="Website"></a>
-  <a href="https://www.wit-ui.com/introduction.html"><img src="https://img.shields.io/badge/Docs-introduction-4e88f3?logo=readme&logoColor=white" alt="Docs"></a>
+  <a href="https://www.bieyuan.cc"><img src="https://img.shields.io/badge/Website-bieyuan.cc-4e88f3?logo=googlechrome&logoColor=white" alt="Website"></a>
+  <a href="https://www.bieyuan.cc/introduction.html"><img src="https://img.shields.io/badge/Docs-introduction-4e88f3?logo=readme&logoColor=white" alt="Docs"></a>
   <a href="README.md"><img src="https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-%E5%88%87%E6%8D%A2-4e88f3?logo=translate&logoColor=white" alt="简体中文"></a>
 </p>
 
@@ -139,7 +142,7 @@ The AI execution loop: **change Schema → change Java entities & DTOs → updat
 # View git commit history: Git History (optional)
 
 # ========== Clone Project ==========
-git clone https://github.com/wituijs/wit-fusion.git
+git clone https://github.com/bieyuan-fullstack/wit-fusion.git
 
 # ========== Package Managers & Registry ==========
 npm install -g pnpm                                  # Install pnpm
@@ -275,7 +278,7 @@ server {
 
 Understanding the entire framework workflow will greatly help our future development. The following is the framework workflow for accessing a webpage, logic code `src/wit/plugins/permissions.js`.
 
-![Route guard permission flow](https://www.wit-ui.com/flowchart.svg)
+![Route guard permission flow](https://www.bieyuan.cc/flowchart.svg)
 
 - After the website starts, it loads global configuration
 - When a user visits a page (e.g., `/index`), it verifies if there is a token, if not, redirects to `/login` page
@@ -293,6 +296,6 @@ Modern browsers and Internet Explorer 11+.
 
 ## 🔊 License
 
-[MIT](https://github.com/wituijs/wit-fusion/blob/main/LICENSE)
+[MIT](https://github.com/bieyuan-fullstack/wit-fusion/blob/main/LICENSE)
 
-Copyright (c) 2019-present Wit-ui
+Copyright (c) 2019-present bieyuan

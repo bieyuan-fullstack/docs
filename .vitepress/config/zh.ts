@@ -1,8 +1,8 @@
-import type { DefaultTheme, LocaleSpecificConfig } from 'vitepress'
+﻿import type { DefaultTheme, LocaleSpecificConfig } from 'vitepress'
 
 export const META_URL = ''
-export const META_TITLE = 'Wit-ui 前端框架'
-export const META_DESCRIPTION = '值得你喜欢的 Wit-ui 前端框架'
+export const META_TITLE = '莂源 前端框架'
+export const META_DESCRIPTION = '值得你喜欢的 莂源 前端框架'
 // TODO: translation of this
 // 'Intuitive, type safe, light and flexible Store for Vue'
 
@@ -18,7 +18,7 @@ export const zhConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
 
   themeConfig: {
     editLink: {
-      pattern: 'https://github.com/wituijs/docs/issues',
+      pattern: 'https://github.com/bieyuan-fullstack/docs/issues',
       text: '对本页提出修改建议',
     },
 
@@ -42,22 +42,18 @@ export const zhConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
         link: '/getting-started.html',
         activeMatch: '^/getting-started.html',
       },
-      {
-        text: '参考文档',
-        link: '/core-concepts/',
-        activeMatch: '^/core-concepts/',
-      },
+      // { text: '参考文档', link: '/core-concepts/', activeMatch: '^/core-concepts/' },
       // { text: '手册', link: '/cookbook/', activeMatch: '^/cookbook/' },
       {
         text: '相关链接',
         items: [
           {
             text: '问题解答',
-            link: 'https://github.com/wituijs/docs/issues',
+            link: 'https://github.com/bieyuan-fullstack/docs/issues',
           },
           {
             text: '更新日志',
-            link: 'https://github.com/wituijs/docs',
+            link: 'https://github.com/bieyuan-fullstack/docs',
           },
         ],
       },
@@ -81,7 +77,7 @@ export const zhConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
           text: '介绍',
           items: [
             {
-              text: 'Wit-ui 是什么？',
+              text: '莂源 是什么？',
               link: '/introduction.html',
             },
             {

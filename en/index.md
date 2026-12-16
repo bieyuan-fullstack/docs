@@ -1,16 +1,16 @@
----
+﻿---
 layout: home
 
-title: Wit-ui
+title: bieyuan
 titleTemplate: "AI Full-Stack Build: Contract as Code, Code as Delivery. Align frontend and backend on interface contracts as the single source of truth, manage full-stack code centrally in a Monorepo, let AI drive code generation and automated integration, and deliver multi-terminal applications together with Spring Cloud microservices."
 
 hero:
-  name: Wit-ui
+  name: bieyuan
   text: "AI Full-Stack Build\nContract as Code, Code as Delivery"
   tagline: "Align frontend and backend on interface contracts, manage full-stack code centrally in a Monorepo, let AI drive code generation and automated integration, and deliver multi-terminal applications together with Spring Cloud microservices."
   image:
     src: /logokai.png
-    alt: Wit-ui
+    alt: bieyuan
     id: "image-src-kai"
   actions:
     - theme: brand
@@ -105,7 +105,7 @@ onMounted(() => {
     const firstChild = container.firstElementChild;
     const img = document.createElement('img');
     img.src = '/logobi.png';  
-    img.alt = 'Wit-ui';
+    img.alt = 'bieyuan';
     img.className = 'VPImage image-src';
     img.id = 'image-src-bi';
 

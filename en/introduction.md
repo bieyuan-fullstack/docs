@@ -1,8 +1,8 @@
-# Introduction %{#introduction}%
+﻿# Introduction %{#introduction}%
 
 <!-- <VueSchoolLink
-  href="https://vueschool.io/lessons/introduction-to-Wit-ui"
-  title="Get started with Wit-ui"
+  href="https://vueschool.io/lessons/introduction-to-bieyuan"
+  title="Get started with bieyuan"
 /> -->
 
 <MasteringPiniaLink
@@ -13,11 +13,11 @@
 
 **AI Full-Stack Fusion: A Unified Build System for Contracts, Code and Delivery.** Align frontend and backend on interface contracts as the single source of truth, manage full-stack code centrally in a Monorepo, let AI drive code generation and automated integration, and deliver multi-terminal applications together with Spring Cloud microservices.
 
-Wit-ui originated around September 2019 from a digital project for a chain pharmacy, including PMS system, WMS system, CRM system, MES system, SCM system and other system integrations, as well as P2P platform, P2C platform, video knowledge payment platform. The carriers included WEB, mobile, desktop, advertising machines, etc. Due to the large number of system platforms, tight schedule and heavy tasks, we finally decided to adopt **micro-frontend architecture**, where each module was developed by different teams into sub-applications, and finally integrated into a main application. This is what we call complete decoupling, independent deployment, and not limited by frontend technology frameworks. It supports a large-scale system frontend architecture solution where multiple sub-systems are integrated into one main system. The main application architecture and sub-application architecture were both completed by the author Wit alone, and later the author Wit organized and extracted it to finally form the micro-frontend architecture product series: Wit-ui, including WEB, mobile, desktop and other frontend architectures.
+bieyuan originated around September 2019 from a digital project for a chain pharmacy, including PMS system, WMS system, CRM system, MES system, SCM system and other system integrations, as well as P2P platform, P2C platform, video knowledge payment platform. The carriers included WEB, mobile, desktop, advertising machines, etc. Due to the large number of system platforms, tight schedule and heavy tasks, we finally decided to adopt **micro-frontend architecture**, where each module was developed by different teams into sub-applications, and finally integrated into a main application. This is what we call complete decoupling, independent deployment, and not limited by frontend technology frameworks. It supports a large-scale system frontend architecture solution where multiple sub-systems are integrated into one main system. The main application architecture and sub-application architecture were both completed by designed by the author alone, and later the author Wit organized and extracted it to finally form the micro-frontend architecture product series: bieyuan, including WEB, mobile, desktop and other frontend architectures.
 
-## Why Should You Use Wit-ui? %{#why-should-i-use-Wit-ui}%
+## Why Should You Use bieyuan? %{#why-should-i-use-bieyuan}%
 
-Wit-ui series provides efficient and unified architecture solutions for various platforms:<br><br><strong>Web:</strong>Adopts the latest frontend architecture Vue3+Pinia+Vite+TS+Element-plus, supports JavaScript and TypeScript, improving development efficiency by 8-10 times.<br><br><strong>Desktop:</strong>Uses [Electron](https://www.electronjs.org/) architecture to build the main process, the rendering process is completed by Vue+Element-ui, frontend engineers can seamlessly develop desktop applications.<br><br><strong>Mobile:</strong>Uses [Uniapp](https://doc.dcloud.net.cn/uni-app-x/), a cross-platform framework technology, also uses Vue syntax, the same frontend architecture, the same development method, frontend engineers can seamlessly develop mobile applications, supports Android/Apple/HarmonyOS/Mini-program development. If you pursue ultimate mobile performance and cross-platform technology architecture, you can use [Flutter](https://docs.flutter.cn/).<br><br>Wit-ui series architecture also has the following features:
+bieyuan series provides efficient and unified architecture solutions for various platforms:<br><br><strong>Web:</strong>Adopts the latest frontend architecture Vue3+Pinia+Vite+TS+Element-plus, supports JavaScript and TypeScript, improving development efficiency by 8-10 times.<br><br><strong>Desktop:</strong>Uses [Electron](https://www.electronjs.org/) architecture to build the main process, the rendering process is completed by Vue+Element-ui, frontend engineers can seamlessly develop desktop applications.<br><br><strong>Mobile:</strong>Uses [Uniapp](https://doc.dcloud.net.cn/uni-app-x/), a cross-platform framework technology, also uses Vue syntax, the same frontend architecture, the same development method, frontend engineers can seamlessly develop mobile applications, supports Android/Apple/HarmonyOS/Mini-program development. If you pursue ultimate mobile performance and cross-platform technology architecture, you can use [Flutter](https://docs.flutter.cn/).<br><br>bieyuan series architecture also has the following features:
 
 - Exquisite pages and interactions: Hundreds of exquisite pages and dozens of product interactions, designed and reviewed by the former Tencent Honor of Kings product manager.
 - Backend business interfaces: Over 400 backend API interfaces from scratch to product launch.
@@ -37,7 +37,7 @@ Wit-ui series provides efficient and unified architecture solutions for various 
 
 ## Basic Example %{#basic-example}%
 
-Here is the most basic Vue3 template format in Wit-ui architecture:
+Here is the most basic Vue3 template format in bieyuan architecture:
 
 ```vue {5,20-22}
 <template>
@@ -73,13 +73,13 @@ const handleConfirm = () => {
 
 Does it feel familiar? Yes, it's that simple, no duplicate code at all!
 
-## Why Named _Wit-ui_? %{#why-Wit-ui}%
+## Why Named _bieyuan_? %{#why-bieyuan}%
 
-Wit means intelligent and wise. Most of the repetitive work in Wit-ui architecture is automatically and intelligently completed. There are also hundreds of exquisite interactive pages that don't need to be manually designed or prototyped. Basically everything you can think of and can't think of is there, so it's called Wit-ui. It's a collective name for a series of architectures.
+Bieyuan (莂源, "bie" meaning distinct/leaving, "yuan" meaning source) stands for a fresh, independent origin. Most of the repetitive work in bieyuan architecture is automatically and intelligently completed. There are also hundreds of exquisite interactive pages that don't need to be manually designed or prototyped. Basically everything you can think of and can't think of is there, so it's called bieyuan. It's a collective name for a series of architectures.
 
 ## Comparison with Other Architectures %{#comparison}%
 
-- Wit-ui architecture has beautiful UI
+- bieyuan architecture has beautiful UI
 - Rich business components
 - Diversified layouts
 - Convenient debugging environment

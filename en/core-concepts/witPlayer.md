@@ -1,6 +1,6 @@
-# witPlayer Video Player Component %{#witPlayer}%
+﻿# witPlayer Video Player Component %{#witPlayer}%
 
-`witPlayer` is a lightweight video player component that supports MP4, HLS/M3U8, and live streaming, perfectly adapted for mobile devices. Compact size of only 12KB (Gzipped), zero dependencies, 100% TypeScript, providing a simple and easy-to-use API interface. [View Demo>>](https://www.wit-ui.com/witplayer/#demo)
+`witPlayer` is a lightweight video player component that supports MP4, HLS/M3U8, and live streaming, perfectly adapted for mobile devices. Compact size of only 12KB (Gzipped), zero dependencies, 100% TypeScript, providing a simple and easy-to-use API interface. [View Demo>>](https://www.bieyuan.cc/witplayer/#demo)
 
 ## Features %{#features}%
 
