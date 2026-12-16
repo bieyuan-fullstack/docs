@@ -1,88 +1,194 @@
 ﻿# Introduction %{#introduction}%
 
-<!-- <VueSchoolLink
-  href="https://vueschool.io/lessons/introduction-to-bieyuan"
-  title="Get started with bieyuan"
-/> -->
-
 <MasteringPiniaLink
   href="https://play.gumlet.io/embed/6938e0277aaaf18e07cbd40b"
   mp-link="https://www.bilibili.com/video/BV1bD2UBiEMS/"
   title="Watch Video Introduction"
 />
 
-**AI Full-Stack Fusion: A Unified Build System for Contracts, Code and Delivery.** Align frontend and backend on interface contracts as the single source of truth, manage full-stack code centrally in a Monorepo, let AI drive code generation and automated integration, and deliver multi-terminal applications together with Spring Cloud microservices.
+**BieYuan Full-Stack Architecture · Contract-Driven Full-Stack Development**
 
-bieyuan originated around September 2019 from a digital project for a chain pharmacy, including PMS system, WMS system, CRM system, MES system, SCM system and other system integrations, as well as P2P platform, P2C platform, video knowledge payment platform. The carriers included WEB, mobile, desktop, advertising machines, etc. Due to the large number of system platforms, tight schedule and heavy tasks, we finally decided to adopt **micro-frontend architecture**, where each module was developed by different teams into sub-applications, and finally integrated into a main application. This is what we call complete decoupling, independent deployment, and not limited by frontend technology frameworks. It supports a large-scale system frontend architecture solution where multiple sub-systems are integrated into one main system. The main application architecture and sub-application architecture were both completed by designed by the author alone, and later the author Wit organized and extracted it to finally form the micro-frontend architecture product series: bieyuan, including WEB, mobile, desktop and other frontend architectures.
+> One leaf reveals its source; one contract seals its bond.
+> As grass buds break the soil, living waters flow.
 
-## Why Should You Use bieyuan? %{#why-should-i-use-bieyuan}%
+> **Base Origin Statement**: The frontend of this project is secondary-developed from the **RuoYi** series of open-source frameworks, and the backend microservice base also originates from the **RuoYi** open-source project, following its original open-source license (see the corresponding website/repository LICENSE). Thanks to the original authors. This project re-architects it into a contract-driven architecture; the parts that differ from the original project are copyrighted by this project.
 
-bieyuan series provides efficient and unified architecture solutions for various platforms:<br><br><strong>Web:</strong>Adopts the latest frontend architecture Vue3+Pinia+Vite+TS+Element-plus, supports JavaScript and TypeScript, improving development efficiency by 8-10 times.<br><br><strong>Desktop:</strong>Uses [Electron](https://www.electronjs.org/) architecture to build the main process, the rendering process is completed by Vue+Element-ui, frontend engineers can seamlessly develop desktop applications.<br><br><strong>Mobile:</strong>Uses [Uniapp](https://doc.dcloud.net.cn/uni-app-x/), a cross-platform framework technology, also uses Vue syntax, the same frontend architecture, the same development method, frontend engineers can seamlessly develop mobile applications, supports Android/Apple/HarmonyOS/Mini-program development. If you pursue ultimate mobile performance and cross-platform technology architecture, you can use [Flutter](https://docs.flutter.cn/).<br><br>bieyuan series architecture also has the following features:
+A multi-platform movie platform with **OpenAPI contracts as the single source of truth**; the business example aligns with the Douban Movie homepage.
 
-- Exquisite pages and interactions: Hundreds of exquisite pages and dozens of product interactions, designed and reviewed by the former Tencent Honor of Kings product manager.
-- Backend business interfaces: Over 400 backend API interfaces from scratch to product launch.
-- Automation and intelligence: Various components are automatically imported, intelligent TS syntax error checking and prompts can give you a better development experience.
-- Integrated dozens of common components: Unified search area components and table area components and other big data display components, unified UI style, code writing format and rendering performance optimization.
-- Integrated dozens of product page interaction effects: No need for designers to produce too many effect images, no need for product managers to produce too many prototype diagrams, frontend can directly write pages, saving project development time, just a few lines of code can achieve a complex frontend page interaction.
-- Beautiful UI interface and clever business interaction components: Completed 5 layouts, 3 themes, countless color combinations, covering most usage scenarios, while integrating dashboard templates and portal templates, greatly improving development efficiency.
-- Modular micro-frontend architecture: Can break down a huge system into small modules, completed by different teams, reducing complexity, complete decoupling, independent deployment, not limited by frontend technology frameworks.
-- Devtools support
-  - Track actions and mutations timeline
-  - Display the stores used in components
-  - Time travel for easier debugging
-- Hot module replacement
-  - Modify stores without reloading the page
-  - Maintain current state during development
-- Desktop and mobile: Supports full updates and silent incremental updates
+**Bie** (bié) in ancient times referred to the tally of a contract — a document written in the center, split apart so each party held half; joined together, they proved trust. The name means "one contract, split across platforms, verified by fulfillment". Code prefix: `bieyuan_`.
 
-## Basic Example %{#basic-example}%
+## I. Core Idea %{#core-idea}%
 
-Here is the most basic Vue3 template format in bieyuan architecture:
+OpenAPI YAML under `spec/` serves as the single source of truth. Interface types and client code for the backend, frontend and all clients (Web, Electron, React Native, Flutter, UniApp, KMP) are generated from the contract. Humans maintain only the contract and business implementation — no hand-written interface types, no manual frontend-backend synchronization.
 
-```vue {5,20-22}
-<template>
-  <div class="test-container">
-    <el-button type="success" @click="handleConfirm">
-      <!-- Starts with wit, auto-imported component, no manual import needed, icon is iconfont font icon library icon--> 
-      <wit-icon icon="icon-confirm" />
-      <span>{{ text }}</span>
-    </el-button>
-  </div>
-</template>
-<script lang="ts" setup>
-defineOptions({
-  name: 'Test',
-})
-// No need to manually import ref, fully auto-imported, use directly!
-const text = ref<string>('Confirm Dialog')
+## II. Frontend-Backend Fusion %{#fusion}%
 
-// Functions like $baseConfirm are global hooks functions, auto-injected, no need for manual provide and inject, call directly!
-// Isn't it cool!
-const handleConfirm = () => {
-  $baseConfirm('Are you sure you want to delete the current item?', 'Confirm deletion?', () => {
-    // ...
-  })
-}
-</script>
-<style lang="scss" scoped>
-.test-container{
-  // ...
-}
-</style>
+"Fusion" in the BieYuan architecture does not mean putting Java and TypeScript into the same file — it happens at the **contract layer**: frontend and backend evolve independently in implementation, yet are forcibly aligned at the interface boundary by the same machine-readable contract.
+
+The **contract layer** (`spec/{module}/openapi/*.yaml`) is the single source of truth, jointly reviewed by both sides; downward it generates the **service layer** (Spring Cloud microservices via openapi-generator), upward it generates the **frontend** (Vue3 Admin via orval) and **multi-platform clients** (Electron, RN, Flutter, UniApp, KMP — all sharing the same contract types).
+
+| Effect | Traditional Mode | After Contract Fusion |
+| --- | --- | --- |
+| Type alignment | Hand-written on both sides, kept consistent by human discipline | Generated on both sides from the same YAML — consistent by construction |
+| Change propagation | Change a field → notify → edit manually → debug | Change spec → regenerate → both sides fail compilation simultaneously |
+| Multi-platform consistency | N platforms, N definitions | Every platform generates from the same spec (TS / Dart / Kotlin) |
+
+Fusion does not mean the boundary disappears: services still implement business logic, transactions and authorization; the frontend still builds pages, interactions and state management. The contract defines "what is correct"; each platform implements it.
+
+## III. Traditional Development vs Contract-Driven Full-Stack Development %{#comparison}%
+
+| Dimension | Traditional Development | Contract-Driven Full-Stack |
+| --- | --- | --- |
+| Interface definition carrier | Controller code + hand-written Swagger annotations, prone to drift | OpenAPI YAML under `spec/` — singular and machine-readable |
+| Alignment timing | Integration-testing stage; problems surface late | Aligned once the contract is reviewed; parallel development enabled |
+| Type consistency | Manually maintained interfaces / DTOs | Generated from one source, verified at compile time |
+| Change propagation | Human communication; omissions become incidents | Enforced by the compiler; drift detected in CI |
+| Documentation state | Often out of sync with code | Documentation is the contract — always consistent |
+| Multi-platform consumption | Each platform hand-writes request layers and types | One spec generates types for all platforms |
+| Regression risk | Exposed only at runtime | Risk shifted left to compile time |
+| Suitable scale | Solo projects, small teams | Multi-team, multi-platform, fast-evolving interfaces |
+
+The contract model is not a silver bullet: it solves consistency and coordination cost at the interface boundary, and does not reduce business implementation work. A poorly designed contract merely generates consistently wrong code.
+
+## IV. Business Domain Mapping (Douban Movie Homepage) %{#domains}%
+
+| Homepage Section | Contract Module | Microservice | Key Endpoints |
+| --- | --- | --- | --- |
+| Now Playing / Coming Soon | `spec/chart` | `bieyuan-chart` | `GET /charts/now_playing`, `GET /charts/coming_soon` |
+| Trending Movies (category tabs) | `spec/movie` | `bieyuan-movie` | `GET /movies?category=&region=` |
+| Trending TV Series (category tabs) | `spec/tv` | `bieyuan-tv` | `GET /tv?category=&sort=` | 
+| Most Popular Reviews | `spec/review` | `bieyuan-review` | `GET /reviews/best` |
+| Annual Charts | `spec/chart` | `bieyuan-chart` | `GET /charts/annual_2025` |
+| Watchlist / Watched | `spec/collection` | `bieyuan-collection` | `GET /me/collections` |
+
+## V. Full Directory Structure %{#structure}%
+
+```
+bieyuan-platform/
+│
+├── spec/                                      ✅ Single source of truth (human-maintained)
+│   ├── redocly.yaml                           Contract lint config
+│   ├── _shared/openapi/problem-details.yaml   RFC 7807 unified errors
+│   ├── movie/openapi/movie.yaml               Movie entries, details, search
+│   ├── review/openapi/review.yaml             Short/long reviews, ratings
+│   ├── chart/openapi/chart.yaml               Now playing, coming soon, trending charts
+│   ├── tv/openapi/tv.yaml                     ★ TV entries and categories
+│   └── collection/openapi/collection.yaml     Watchlist/watched, playlists
+│
+├── services/                                  Spring Cloud microservices (BieYuan-Cloud structure, pure Boot3 stack)
+│   ├── pom.xml                                  com.bieyuan:BieYuan-backend, Boot 3.2.10 + Spring Cloud Alibaba, Java 17
+│   ├── bieyuan-gateway/                         Gateway 8080: route prefixes aligned with each contract's servers.url
+│   ├── bieyuan-auth/                            Auth 9200 (/login /captchaImage /getInfo /getRouters, RuoYi style)
+│   ├── bieyuan-api/                             Feign remote interfaces
+│   ├── bieyuan-common/                          Shared responses/utilities
+│   ├── bieyuan-modules/
+│   │   ├── bieyuan-system/  ★ 9206 Users/Roles/Menus (interface shape aligned with RuoYi /system/user/*)
+│   │   ├── bieyuan-gen/     bieyuan-job/    bieyuan-file/
+│   │   ├── bieyuan-movie/   ★ api/ ❌generated · controller/ service/ ✅ · test/ ✅incl. contract-consistency tests
+│   │   ├── bieyuan-review/  ★
+│   │   ├── bieyuan-chart/   ★
+│   │   ├── bieyuan-tv/      ★
+│   │   └── bieyuan-collection/ ★
+│   └── bieyuan-visual/
+│
+│   # Note: services/ keeps only the microservice Boot3 stack; the RuoYi-Vue monolith source stays
+│   # outside the repository. Business implementation "references RuoYi" but does not import its code;
+│   # mixing in monolith modules is forbidden.
+│
+├── packages/                                  ✅ Shared frontend packages across apps
+│   ├── contract/                              ❌ Generated TS types (shared across platforms)
+│   │   ├── movie/  review/  chart/  tv/  collection/
+│   └── ui/                                    ✅ Shared Vue components
+│
+├── apps/                                      ✅ All independently runnable applications
+│   ├── bieyuan_admin/                         Vue3 + Vite (BieYuan-Cloud-Vue3 structure)
+│   │   ├── src/api/                           ❌ orval-generated
+│   │   ├── src/views/                         ✅ Hand-written pages (incl. __tests__/ Vitest + MSW)
+│   │   ├── e2e/                               ✅ Playwright E2E
+│   │   └── ai-tests/                          🤖 AI-generated test drafts (merged after human review)
+│   ├── bieyuan_desktop/                       Electron desktop (reuses admin pages)
+│   ├── bieyuan_rn/                            React Native (Expo, depends on @bieyuan/contract)
+│   ├── bieyuan_flutter/                       Flutter (lib/api generated by the Dart template)
+│   ├── bieyuan_uniapp/                        UniApp cross-platform (incl. legacy-wechat mini-program)
+│   └── bieyuan_kmp/                           Kotlin Multiplatform
+│
+├── deploy/                                    ✅ Deployment configuration (human-maintained)
+│   ├── bt/                                    BaoTa one-click deployment (deploy.config.js multi-env + deploy.sh + deploy.mjs)
+│   ├── helm/                                  Helm charts (services & frontends)
+│   ├── k8s/                                   Kustomize overlays (staging / prod)
+│   ├── argocd/                                Argo CD Application / ApplicationSet
+│   └── policies/                              🤖 OPA / Kyverno policies (deployment gates)
+│
+├── scripts/
+│   ├── gen-services.sh                        Service-layer contract generation
+│   ├── gen-frontend.sh                        redocly lint + orval / dart / kotlin generation
+│   ├── test-contract.sh                       ✅ Contract lint + breaking-change detection
+│   ├── ai-test-generate.sh                    🤖 Trigger AI test drafts from spec
+│   ├── ai-test-gate.sh                        🤖 AI test quality gate (assertion strength / contract consistency)
+│   ├── ai-deploy-plan.sh                      🤖 AI-generated deployment plan (impact analysis + rollback plan)
+│   └── ai-deploy-gate.sh                      🤖 Deployment gate (contract drift + policy + canary thresholds)
+│
+├── pnpm-workspace.yaml
+├── docker-compose.yml
+└── README.md
 ```
 
-Does it feel familiar? Yes, it's that simple, no duplicate code at all!
+## VI. How Each Platform Consumes the Contract %{#consumption}%
 
-## Why Named _bieyuan_? %{#why-bieyuan}%
+| Platform | Approach |
+| --- | --- |
+| Spring Cloud services | `openapi-generator-maven-plugin` generates interfaces and DTOs from `spec/`; Controllers implement the generated interfaces — contract changes fail Java compilation immediately |
+| Vue3 Web / Electron / UniApp | `orval` generates vue-query composables and TS types; type output goes to the shared `packages/contract` package |
+| React Native | Depends directly on TS types from `@bieyuan/contract`; request layer wrapped separately (fetch / axios) |
+| Flutter | Dart template of `openapi-generator` generates models and clients from the same `spec/` into `lib/api/` |
+| Kotlin Multiplatform | Kotlin template generates the shared network layer into `shared/commonMain`, reused by Android/iOS hosts |
+| Common guardrails | `redocly` for contract lint; CI detects drift in generated artifacts — any mismatch fails the pipeline |
 
-Bieyuan (莂源, "bie" meaning distinct/leaving, "yuan" meaning source) stands for a fresh, independent origin. Most of the repetitive work in bieyuan architecture is automatically and intelligently completed. There are also hundreds of exquisite interactive pages that don't need to be manually designed or prototyped. Basically everything you can think of and can't think of is there, so it's called bieyuan. It's a collective name for a series of architectures.
+## VII. Automated AI Testing %{#ai-test}%
 
-## Comparison with Other Architectures %{#comparison}%
+The role of AI testing: **take the contract as the ground truth and turn test generation from manual labor into a reviewable pipeline step**. AI provides capacity, the contract provides correctness, and humans adjudicate the uncertain parts.
 
-- bieyuan architecture has beautiful UI
-- Rich business components
-- Diversified layouts
-- Convenient debugging environment
-- Precise syntax prompts
-- Diversified interaction effects
-- One language for all platform products, multi-platform support...
+AI-generated tests carry the risk of "false passes" (high coverage but hollow assertions, oracle hallucinations). The contract provides exactly what AI lacks: a machine-readable, reviewed "answer key".
+
+**AI's role in the four-layer test system**:
+
+| Layer | AI's Role | How the Contract Participates | What Humans Do |
+| --- | --- | --- | --- |
+| Contract layer | N/A (human-maintained) | `redocly lint` + `oasdiff` breaking-change detection | Review contract changes |
+| Server side | Generate contract-consistency tests and unit-test drafts from spec | `swagger-request-validator` validates responses against spec | Review assertion coverage, add edge cases |
+| Frontend | Generate component tests and E2E from spec + component descriptions | orval-generated MSW mocks share the contract's origin | Remove "false-pass" scenarios |
+| End-to-end | Generate Playwright scenarios from user stories + contract | `operationId` and status codes as assertion anchors | Spot-check high-risk flows |
+
+**Quality gates (three)**:
+
+1. **Contract consistency** — Assertions must cite Schemas / status codes / operationId from the spec; deviations are rejected.
+2. **Assertion strength** — Calls without assertions, or with mutation-test scores below threshold (reference: 0.79), are flagged as weak and must be strengthened.
+3. **Human adjudication** — High-risk paths (payment, permissions, data deletion) require sign-off from a designated reviewer before merging.
+
+Workflow: change `spec/` → AI generates test drafts (in `apps/*/ai-tests/`) → quality gates filter → humans review high-risk cases → move into the formal test suites; CI runs them in full. **Contract-driven, AI-accelerated, human-backed**.
+
+## VIII. Automated AI Deployment %{#ai-deploy}%
+
+AI deployment answers "do we dare ship it". The prerequisite is that **AI autonomy is constrained within explicit governance boundaries** — boundary-free AI deployment accelerates incidents, not delivery.
+
+**The contract is the operating boundary for AI deployment**: the pipeline derives from `spec/` diffs which services need redeployment, which clients need repackaging, and whether breaking changes exist. The contract change itself is the starting point of the deployment plan.
+
+**Deployment agent layers (autonomy decreases as risk rises)**:
+
+| Layer | What AI Does | Autonomy |
+| --- | --- | --- |
+| Change analysis | Read spec diff, identify affected services/clients, flag breaking changes | Fully autonomous |
+| Deployment plan | Generate deployment order, canary strategy, rollback plan and impact report | Fully autonomous; plan requires human review |
+| Execution & observation | Staging canary release; auto-rollback when metrics breach thresholds | Bounded autonomy (within the canary window) |
+| Production release | Produce release recommendations and evidence chain | Recommendations only; **humans give final approval** |
+
+**Deployment gates (four)**: contract drift (spec vs generated artifacts / runtime contract), policy compliance (OPA / Kyverno), canary thresholds (error rate / P99 / contract-test pass rate), human sign-off (production release, data migration, permission changes).
+
+Multi-platform deployment: AI determines "which platforms need rebuilding" from the contract diff, generates pipeline configurations for each platform (Electron ×3 / RN Android+iOS / Flutter / UniApp), coordinates the release order once artifacts are ready, and uses GitOps (Argo CD / Kargo) as the execution and audit layer.
+
+## IX. Legend %{#legend}%
+
+- ✅ Human-edited
+- ❌ Generated (do not modify by hand)
+- ★ New module
+- 🤖 AI-generated / AI gate

@@ -13,17 +13,17 @@
 </p>
 
 <p align="center">
-  <a href="https://www.bieyuan.cc"><img src="https://img.shields.io/badge/Website-bieyuan.cc-4e88f3?logo=googlechrome&logoColor=white" alt="Website"></a>
-  <a href="https://www.bieyuan.cc/introduction.html"><img src="https://img.shields.io/badge/Docs-introduction-4e88f3?logo=readme&logoColor=white" alt="Docs"></a>
-  <a href="README.md"><img src="https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-%E5%88%87%E6%8D%A2-4e88f3?logo=translate&logoColor=white" alt="简体中文"></a>
+  <a href="https://www.bieyuan.cc"><img src="https://img.shields.io/badge/%E5%AE%98%E7%BD%91-bieyuan.cc-27876c?logo=googlechrome&logoColor=white" alt="官网"></a>
+  <a href="https://www.bieyuan.cc/introduction.html"><img src="https://img.shields.io/badge/%E6%96%87%E6%A1%A3-introduction-27876c?logo=readme&logoColor=white" alt="文档"></a>
+  <a href="README.md"><img src="https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-English-27876c?logo=translate&logoColor=white" alt="语言"></a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Vue-3.x-42b883?logo=vuedotjs&logoColor=white" alt="Vue3">
-  <img src="https://img.shields.io/badge/Pinia-2.x-f7d336?logo=vue&logoColor=black" alt="Pinia">
-  <img src="https://img.shields.io/badge/Vite-5.x-646cff?logo=vite&logoColor=white" alt="Vite">
-  <img src="https://img.shields.io/badge/TypeScript-5.x-3178c6?logo=typescript&logoColor=white" alt="TypeScript">
-  <img src="https://img.shields.io/badge/Element_Plus-2.x-409eff?logo=element&logoColor=white" alt="Element Plus">
+  <img src="https://img.shields.io/badge/Vue-3.x-75b96a?logo=vuedotjs&logoColor=white" alt="Vue3">
+  <img src="https://img.shields.io/badge/Pinia-2.x-8fcb7e?logo=vue&logoColor=black" alt="Pinia">
+  <img src="https://img.shields.io/badge/Vite-5.x-27876c?logo=vite&logoColor=white" alt="Vite">
+  <img src="https://img.shields.io/badge/TypeScript-5.x-4a9d6e?logo=typescript&logoColor=white" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Element_Plus-2.x-d4a855?logo=element&logoColor=white" alt="Element Plus">
 </p>
 
 > **100k+ enterprise internal system frontend architecture**, proven by dozens of well-known enterprise mid-to-back-end practices. The latest 2026 architecture improves development efficiency by **8–10 times**.
