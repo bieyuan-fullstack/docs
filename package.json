@@ -1,0 +1,20 @@
+{
+  "name": "@bieyuan-fullstack/docs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "docs": "vitepress dev",
+    "docs:build": "vitepress build",
+    "docs:preview": "vitepress preview"
+  },
+  "dependencies": {
+    "@chenfengyuan/vue-countdown": "^2.1.2",
+    "@vueuse/core": "^10.9.0",
+    "vitepress": "1.1.0",
+    "vitepress-translation-helper": "^0.2.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.7"
+  }
+}
