@@ -9,7 +9,7 @@ hero:
   text: "契约驱动的多语言全栈开发体系"
   tagline: "以 OpenAPI 契约为唯一事实来源，在 Monorepo 中统一管理多语言服务与多端应用。改一处契约，全栈类型同步、编译期校验；AI 贯穿生成、测试与安全发布。兼容主流微服务与多语言服务端框架。"
   image:
-    src: /logokai.png
+    src: /logo.svg
     alt: 莂源
     id: "image-src-kai"
   actions:

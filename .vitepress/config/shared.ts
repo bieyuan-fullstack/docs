@@ -1,4 +1,4 @@
-﻿import { defineConfig, HeadConfig } from "vitepress";
+﻿﻿import { defineConfig, HeadConfig } from "vitepress";
 import { zhSearch } from "./zh";
 import { enSearch } from "./en";
 
