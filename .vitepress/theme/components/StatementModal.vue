@@ -1,4 +1,4 @@
-﻿﻿<template>
+﻿﻿﻿﻿<template>
   <Teleport to="body">
     <div v-if="visible" class="stmt-overlay" @click.self="close">
       <div class="stmt-modal" role="dialog" aria-modal="true">

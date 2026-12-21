@@ -1,6 +1,4 @@
 ﻿﻿import { defineConfig, HeadConfig } from "vitepress";
-import { zhSearch } from "./zh";
-import { enSearch } from "./en";
 
 export const META_IMAGE = "";
 export const isProduction =
@@ -122,12 +120,39 @@ export const sharedConfig = defineConfig({
     },
 
     search: {
-      provider: "algolia",
+      provider: "local",
       options: {
-        appId: "VSBV9FTW22",
-        apiKey: "d3ec1a7ab9681dad7978e5d762a27666",
-        indexName: "bieyuan_docs",
-        locales: { ...zhSearch, ...enSearch },
+        translations: {
+          button: { buttonText: "搜索文档", buttonAriaLabel: "搜索文档" },
+          modal: {
+            displayDetails: "显示详情",
+            resetButtonTitle: "清空查询",
+            backButtonTitle: "关闭搜索",
+            noResultsText: "未找到结果：",
+            footer: {
+              selectText: "选择",
+              selectKeyAriaLabel: "回车",
+              navigateText: "切换",
+              navigateUpKeyAriaLabel: "上箭头",
+              navigateDownKeyAriaLabel: "下箭头",
+              closeText: "关闭",
+              closeKeyAriaLabel: "Esc",
+            },
+          },
+        },
+        miniSearch: {
+          options: {
+            // 中文无空格分词，用 Intl.Segmenter 按词切分
+            tokenize: (text: string) => {
+              const Segmenter = (Intl as any).Segmenter;
+              if (!Segmenter) return text.split(/[\s\p{P}]+/u);
+              return Array.from(
+                new Segmenter("zh", { granularity: "word" }).segment(text),
+                (item: any) => item.segment
+              );
+            },
+          },
+        },
       },
     },
   },
