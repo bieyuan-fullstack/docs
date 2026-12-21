@@ -142,14 +142,16 @@ flowchart TB
 
 ## 四、业务域映射（豆瓣电影首页）
 
-| 首页区块 | 契约模块 | 微服务 | 关键接口 |
-| --- | --- | --- | --- |
-| 正在热映 / 即将上映 | `spec/chart` | `bieyuan-chart` | `GET /charts/now_playing`、`GET /charts/coming_soon` |
-| 最近热门电影（分类 Tab） | `spec/movie` | `bieyuan-movie` | `GET /movies?category=&region=` |
-| 最近热门电视剧（分类 Tab） | `spec/tv` | `bieyuan-tv` | `GET /tv?category=&sort=` |
-| 最受欢迎的影评 | `spec/review` | `bieyuan-review` | `GET /reviews/best` |
-| 年度榜单 | `spec/chart` | `bieyuan-chart` | `GET /charts/annual_2025` |
-| 用户想看 / 看过 | `spec/collection` | `bieyuan-collection` | `GET /me/collections` |
+| 首页区块 | 契约模块 | 微服务 | 关键接口 | 领域实体 | 前端页面 |
+| --- | --- | --- | --- | --- | --- |
+| 正在热映 / 即将上映 | `spec/chart` | `bieyuan-chart` | `GET /charts/now_playing`、`GET /charts/coming_soon` | `ChartPage`、`ChartEntry` | UniApp `pages/index/index`、Flutter `lib/pages/home_page.dart` |
+| 最近热门电影（分类 Tab） | `spec/movie` | `bieyuan-movie` | `GET /movies?category=&region=&sort=` | `Movie`、`PagedMovies`、`Rating` | 详情：UniApp `pages/movie/detail.vue`、Flutter `lib/pages/movie_detail_page.dart`；列表页未实现 |
+| 最近热门电视剧（分类 Tab） | `spec/tv` | `bieyuan-tv` | `GET /tv?category=&sort=` | `TvSeries` | 未实现 |
+| 最受欢迎的影评 | `spec/review` | `bieyuan-review` | `GET /reviews/best` | `Review`、`Author` | 未实现 |
+| 年度榜单 | `spec/chart` | `bieyuan-chart` | `GET /charts/annual_{year}` | `ChartPage`、`ChartEntry` | UniApp `pages/chart/list`、Flutter `lib/pages/chart_page.dart` |
+| 用户想看 / 看过 | `spec/collection` | `bieyuan-collection` | `GET /me/collections?status=` | `CollectionItem` | 未实现 |
+
+> 「领域实体」列是各服务 `domain` 包下的 Java 类，不是数据库表：业务服务当前均为内存 store（`ConcurrentHashMap` / `CopyOnWriteArrayList` / 硬编码种子数据），`services/java/sql/` 只有 RuoYi 系统表，**尚无业务表 DDL**。Vue 管理端（`apps/bieyuan_admin`）仅含系统管理页，电影业务界面落在 UniApp 与 Flutter；React Native 只有请求层（`src/api`），页面未实现。
 
 ## 五、核心目录结构
 
