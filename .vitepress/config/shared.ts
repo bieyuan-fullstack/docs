@@ -126,7 +126,7 @@ export const sharedConfig = defineConfig({
       options: {
         appId: "VSBV9FTW22",
         apiKey: "d3ec1a7ab9681dad7978e5d762a27666",
-        indexName: "www_wit_ui_com_vsbv9ftw22_pages",
+        indexName: "www_bieyuan_cc_pages",
         locales: { ...zhSearch, ...enSearch },
       },
     },
