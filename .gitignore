@@ -6,3 +6,6 @@ dist/
 .vitepress/dist
 .vitepress/cache
 .vitepress/.temp
+
+# vite 配置加载临时文件
+vite.config.ts.timestamp-*.mjs
