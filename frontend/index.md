@@ -2,7 +2,7 @@
 
 莂源前端统一放在 `apps/` 下，采用 pnpm workspace + Monorepo 管理：管理端是 wujie 微前端（宿主 + 子应用），共享组件与核心逻辑抽到 `packages/`，接口类型与请求客户端由 `spec/` 契约生成。前端与后端在实现上完全独立，只通过网关（8080）与同一份契约对齐。
 
-- 仓库：`github.com/bieyuan-fullstack/bieyuan`，本地示例路径 `F:\xm\bieyuan`。
+- 仓库：`github.com/bieyuan-fullstack/bieyuan`。下文所有路径均相对仓库根目录，克隆到任意位置均可按相对路径对应。
 - 本文档按应用拆分：每个应用一页，分别说明目录、组件使用方法与对外 API。
 
 ## 应用一览 %{#apps}%

@@ -183,3 +183,7 @@ tail -f logs/system.log
 | 服务注册到错误命名空间 | 检查 `SPRING_CLOUD_NACOS_*_NAMESPACE`，本地应为 `dev` |
 | 登录超时 / `Communications link failure` | MySQL 不可达，先确认远端 `mysqld` 存活 |
 | 端口被占用 | 部署编排会覆盖端口；本地以 `application.yml` 为准，冲突时先停旧进程 |
+
+## 后台开发手册 %{#handbook}%
+
+分页、导入导出、权限控制、认证登录、异常处理、日志、缓存、数据权限、脱敏、上传、代码生成、定时任务、系统接口等后端开发能力，按若依「后台手册」的形式分章整理在下一级目录 **[后端开发手册](/backend/java/index.html)**，内容全部对照 `services/java` 实际代码编写，并标注了与若依标准版的二开差异。

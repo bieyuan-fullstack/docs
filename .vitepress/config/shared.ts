@@ -1,4 +1,4 @@
-﻿﻿import { defineConfig, HeadConfig } from "vitepress";
+import { defineConfig, HeadConfig } from "vitepress";
 
 export const META_IMAGE = "";
 export const isProduction =

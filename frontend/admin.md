@@ -155,13 +155,13 @@ const canEdit = checkPermi(['system:user:edit'])
 
 管理端组件分三层：`packages/by-ui/components/`（共享组件库）、`src/components/`（本地公共组件）、`views/**/components/`（页面私有）。三者均由 unplugin 自动注册，模板中直接使用标签，无需 import。
 
-每个组件的职责、props / 事件 / 插槽 / 暴露方法与使用示例见下一级页面 **[组件级别](/frontend/admin-components.html)**。
+每个组件的职责、属性 / 事件 / 插槽、公共方法（`$modal`、`download`、`useDict`）与列表页 / 弹窗表单范式见下一级目录 **[组件级别](/frontend/admin/index.html)**。
 
 本地公共组件：`Pagination`、`RightToolbar`、`DictTag`、`ExcelImportDialog`、`IconSelect`、`ImagePreview`、`TreePanel`、`NoticeCenter`、`DetailView`、`ParentView`。
 
 ## 共享组件库 by-ui 使用与 API %{#by-ui}%
 
-组件源码在 `packages/by-ui/components/`，命名统一为 `byXxx` 目录 + `<by-xxx>` 标签，模板中无需 import。各组件的完整 API 见 [组件级别](/frontend/admin-components.html)。
+组件源码在 `packages/by-ui/components/`，命名统一为 `byXxx` 目录 + `<by-xxx>` 标签，模板中无需 import。各组件的完整 API 见 [组件级别](/frontend/admin/index.html)。
 
 **组件分类**
 

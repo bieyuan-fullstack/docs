@@ -2,7 +2,7 @@
 
 All Bieyuan frontends live under `apps/`, managed as a pnpm workspace monorepo. The admin application is a wujie micro-frontend (host + sub-application); shared components and core logic live in `packages/`; API types and clients are generated from the `spec/` contracts. Frontend and backend are fully independent implementations, aligned only through the gateway (8080) and the same contract set.
 
-- Repository: `github.com/bieyuan-fullstack/bieyuan` (local example path `F:\xm\bieyuan`).
+- Repository: `github.com/bieyuan-fullstack/bieyuan`. All paths below are relative to the repository root.
 - This section is split per application: one page per app covering its structure, component usage and public APIs.
 
 ## Applications %{#apps}%

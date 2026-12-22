@@ -1,4 +1,4 @@
-﻿import type { DefaultTheme, LocaleSpecificConfig } from 'vitepress'
+import type { DefaultTheme, LocaleSpecificConfig } from 'vitepress'
 
 export const META_URL = ''
 export const META_TITLE = '莂源 前端框架'
@@ -102,10 +102,67 @@ export const zhConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
             {
               text: 'Vue3 管理端',
               link: '/frontend/admin.html',
+              collapsed: true,
               items: [
                 {
                   text: '组件级别',
-                  link: '/frontend/admin-components.html',
+                  link: '/frontend/admin/index.html',
+                },
+                {
+                  text: '布局骨架组件',
+                  link: '/frontend/admin/layout.html',
+                },
+                {
+                  text: '数据展示组件',
+                  link: '/frontend/admin/data.html',
+                },
+                {
+                  text: '搜索与表单组件',
+                  link: '/frontend/admin/form.html',
+                },
+                {
+                  text: '弹层与反馈组件',
+                  link: '/frontend/admin/overlay.html',
+                },
+                {
+                  text: '工具与增强组件',
+                  link: '/frontend/admin/utils.html',
+                },
+                {
+                  text: '应用本地公共组件',
+                  link: '/frontend/admin/local.html',
+                },
+                {
+                  text: '公共方法',
+                  link: '/frontend/admin/methods.html',
+                },
+                {
+                  text: '弹层使用',
+                  link: '/frontend/admin/overlay-usage.html',
+                },
+                {
+                  text: '权限使用',
+                  link: '/frontend/admin/permission.html',
+                },
+                {
+                  text: '字典使用',
+                  link: '/frontend/admin/dict.html',
+                },
+                {
+                  text: '参数使用',
+                  link: '/frontend/admin/config.html',
+                },
+                {
+                  text: '图标使用',
+                  link: '/frontend/admin/icon.html',
+                },
+                {
+                  text: '表单校验',
+                  link: '/frontend/admin/validate.html',
+                },
+                {
+                  text: '页面范式',
+                  link: '/frontend/admin/patterns.html',
                 },
               ],
             },
@@ -141,6 +198,65 @@ export const zhConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
             {
               text: 'Java（Spring Cloud）',
               link: '/backend/java.html',
+              collapsed: true,
+              items: [
+                {
+                  text: '后端开发手册',
+                  link: '/backend/java/index.html',
+                },
+                {
+                  text: '分页实现',
+                  link: '/backend/java/pagination.html',
+                },
+                {
+                  text: '导入导出',
+                  link: '/backend/java/excel.html',
+                },
+                {
+                  text: '权限控制',
+                  link: '/backend/java/permission.html',
+                },
+                {
+                  text: '认证与登录',
+                  link: '/backend/java/auth.html',
+                },
+                {
+                  text: '异常处理',
+                  link: '/backend/java/exception.html',
+                },
+                {
+                  text: '日志管理',
+                  link: '/backend/java/logger.html',
+                },
+                {
+                  text: '数据缓存',
+                  link: '/backend/java/cache.html',
+                },
+                {
+                  text: '数据权限与多数据源',
+                  link: '/backend/java/datasource.html',
+                },
+                {
+                  text: '数据脱敏',
+                  link: '/backend/java/sensitive.html',
+                },
+                {
+                  text: '上传下载',
+                  link: '/backend/java/upload.html',
+                },
+                {
+                  text: '代码生成',
+                  link: '/backend/java/gen.html',
+                },
+                {
+                  text: '定时任务',
+                  link: '/backend/java/job.html',
+                },
+                {
+                  text: '系统接口',
+                  link: '/backend/java/apidoc.html',
+                },
+              ],
             },
             {
               text: 'Python（Django + FastAPI）',
