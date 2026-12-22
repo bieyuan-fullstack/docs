@@ -70,8 +70,8 @@ console.log(`   打包完成：${sizeMB} MB`)
 const remoteTgz = `${remotePath}/.deploy-dist.tgz`
 console.log(`🌐 上传并部署到 ${remotePath} ...`)
 
-// 清理远程目录（保留宝塔特殊文件 .user.ini / .well-known / nginx），然后上传 tgz 解压
-const cleanup = `find ${remotePath} -mindepth 1 -maxdepth 1 ! -name .user.ini ! -name .well-known ! -name nginx -exec rm -rf {} +`
+// 清理远程目录（保留宝塔特殊文件及 byplayer demo 目录）
+const cleanup = `find ${remotePath} -mindepth 1 -maxdepth 1 ! -name .user.ini ! -name .well-known ! -name nginx ! -name byplayer -exec rm -rf {} +`
 sh(`ssh ${sshOpts} ${scpTarget} "mkdir -p ${remotePath} && ${cleanup}"`)
 
 // 上传
