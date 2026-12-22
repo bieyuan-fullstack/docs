@@ -160,3 +160,22 @@ const player = new byplayer({
   :ai-watermark="false"
   :ai-chat="false"
 />
+
+<a class="byplayer-demo-btn" href="http://www.bieyuan.cc/byplayer/" target="_blank" rel="noreferrer">查看演示效果 →</a>
+
+<style>
+.byplayer-demo-btn {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 8px 20px;
+  border-radius: 6px;
+  background: var(--vp-c-brand-1);
+  color: #fff !important;
+  text-decoration: none;
+  font-size: 14px;
+  transition: opacity 0.2s;
+}
+.byplayer-demo-btn:hover {
+  opacity: 0.85;
+}
+</style>
