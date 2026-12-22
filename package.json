@@ -6,7 +6,9 @@
   "scripts": {
     "docs": "vitepress dev",
     "docs:build": "vitepress build",
-    "docs:preview": "vitepress preview"
+    "docs:preview": "vitepress preview",
+    "deploy": "vitepress build && node scripts/deploy.mjs",
+    "deploy:upload": "node scripts/deploy.mjs"
   },
   "dependencies": {
     "@chenfengyuan/vue-countdown": "^2.1.2",
