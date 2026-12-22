@@ -133,6 +133,10 @@ export const zhConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
                   link: '/frontend/admin/local.html',
                 },
                 {
+                  text: 'ByPlayer 播放器',
+                  link: '/frontend/admin/byplayer.html',
+                },
+                {
                   text: '公共方法',
                   link: '/frontend/admin/methods.html',
                 },
