@@ -102,6 +102,12 @@ export const zhConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
             {
               text: 'Vue3 管理端',
               link: '/frontend/admin.html',
+              items: [
+                {
+                  text: '组件级别',
+                  link: '/frontend/admin-components.html',
+                },
+              ],
             },
             {
               text: 'Electron 桌面端',

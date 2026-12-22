@@ -151,157 +151,31 @@ const canEdit = checkPermi(['system:user:edit'])
 
 `src/api/` 按业务域分目录：`system/*`（用户、角色、菜单、部门、岗位、字典、参数、公告、日志）、`monitor/*`、`tool/gen`、`fileUpload`、`login`、`publicKey`、`refreshToken` 等；契约生成模块与手写 RuoYi 迁移模块分目录存放，生成物禁止手改。
 
-## 本地公共组件 API %{#local-components}%
+## 组件总览 %{#local-components}%
 
-`src/components/` 下的组件由 unplugin 自动注册，模板中直接使用。
+管理端组件分三层：`packages/by-ui/components/`（共享组件库）、`src/components/`（本地公共组件）、`views/**/components/`（页面私有）。三者均由 unplugin 自动注册，模板中直接使用标签，无需 import。
 
-| 组件 | 用途 | 主要 API |
-| --- | --- | --- |
-| `Pagination` | 分页（对 `el-pagination` 的封装，切换后自动回到列表顶部） | props：`total`（必填）、`page`、`limit`、`pageSizes`、`pagerCount`、`layout`、`background`、`autoScroll`、`hidden`；emits：`update:page`、`update:limit`、`pagination({ page, limit })` |
-| `RightToolbar` | 表格右上工具条：显隐搜索、刷新、显隐列 | props：`showSearch`、`columns`、`search`、`showColumnsType`（`checkbox` / `transfer`）、`gutter`、`storageKey`；emits：`update:showSearch`、`queryTable` |
-| `DictTag` | 字典值渲染为标签 | 配合 `useDict` 的 `options` 与行数据 `value` 使用 |
-| `ExcelImportDialog` | Excel 导入弹窗 | 由页面通过 ref 打开并接收导入结果 |
-| `IconSelect` | 图标选择器（Element Plus 图标 + 本地 SVG） | `v-model` 绑定图标名 |
-| `ImagePreview` | 图片预览 | 传入图片地址列表 |
-| `NoticeCenter` / `NoticeDetailView` | 通知中心与详情 | 通知列表、详情展示 |
-| `SvgIcon` | 本地 SVG 雪碧图图标 | `icon-class` 等 |
-| `TreePanel` / `TreeV2` | 左右树 + 内容区布局 | 树数据与节点点击回调 |
+每个组件的职责、props / 事件 / 插槽 / 暴露方法与使用示例见下一级页面 **[组件级别](/frontend/admin-components.html)**。
+
+本地公共组件：`Pagination`、`RightToolbar`、`DictTag`、`ExcelImportDialog`、`IconSelect`、`ImagePreview`、`TreePanel`、`NoticeCenter`、`DetailView`、`ParentView`。
 
 ## 共享组件库 by-ui 使用与 API %{#by-ui}%
 
-组件源码在 `packages/by-ui/components/`，命名统一为 `byXxx` 目录 + `<by-xxx>` 标签，模板中无需 import。
+组件源码在 `packages/by-ui/components/`，命名统一为 `byXxx` 目录 + `<by-xxx>` 标签，模板中无需 import。各组件的完整 API 见 [组件级别](/frontend/admin-components.html)。
 
 **组件分类**
 
 - 布局与导航：`bySider`、`byTopBar`、`byColumnStrip`、`byFallBar`、`byTabset`、`byMain`、`byNavigator`、`byMenuPanel`、`byMenuContext`、`byPath`、`byRouteOutlet`、`byRoot`、`bySeparator`、`bySplit`、`bySplitPane`、`byFullView`、`byFullScreenProgress`
 - 数据展示：`byTable`、`byTableV2`、`byPager`、`byTree`、`byTreeV2`、`byMetrics`、`byCounter`、`byToneCard`、`byPortrait`、`byGraph`、`bySteps`、`byTooltip`、`byTooltipText`、`bySeamlessScroll`、`byCollapse`、`byPanel`
 - 表单与选择：`bySearch`、`bySearchFunction`、`byFilterForm`、`byDesignForm`、`byDataSelector`、`bySelectDialog`、`bySelectSite`、`byCityPicker`、`byIconPicker`、`byPalettePicker`、`bySkin`、`byDimMode`、`byLocaleSwitch`、`byEditor`、`byMdEditor`、`byPrinter`
-- 弹层与反馈：`byModal`、`byConfirm`、`byMessage`、`byResultNotify`、`byLocker`、`byFaultLog`、`byPrescReminder`、`byAnchor`、`byToolDock`、`byBottomBar`、`byZoomer`、`byImageViewer`、`byPdfViewer`、`byQrView`、`byLottiePlayer`
-- 工具与增强：`byIcon`、`byReload`、`byUpdater`、`byMount`、`byDraggable`、`byBrand`、`byDeepseekIcon`
+- 弹层与反馈：`byModal`、`byConfirm`、`byMessage`、`byResultNotify`、`byLocker`、`byFaultLog`、`byAnchor`、`byToolDock`、`byBottomBar`、`byZoomer`、`byImageViewer`、`byPdfViewer`、`byQrView`、`byLottiePlayer`
+- 工具与增强：`byIcon`、`byReload`、`byUpdater`、`byDraggable`、`byBrand`、`byDeepseekIcon`
 
 **共享布局**（`packages/by-ui/layouts/`）：`byColumnLayout`（分栏，默认）、`byVerticalLayout`（纵向）、`byHorizontalLayout`（横向）、`byMixedLayout`（综合）、`byFallLayout`（错落）。
-
-### by-search 搜索栏 %{#by-search}%
-
-| 属性 | 类型 | 默认值 | 说明 |
-| --- | --- | --- | --- |
-| `v-model`（`modelValue`） | Object | — | 搜索表单对象，含分页字段，双向同步 |
-| `searchData` | Object | — | 搜索项配置：`searchList`、`otherSearchList`、`rightSearchList`、`searchListButtons` |
-| `searchName` | String | `''` | 缓存键后缀，条件存于 `localStorage` 的 `searchParams@{searchName}` |
-| `searching` | Boolean | `false` | 查询中，控制按钮 loading 与防重复查询 |
-| `autoLoad` | Boolean | `true` | 初始化时自动查询一次 |
-| `isCache` | Boolean | `true` | 是否缓存搜索条件 |
-| `showResult` | Boolean | `true` | 是否显示条件回显条（可删除单项 / 一键清空） |
-| `border` / `padding` | Boolean | `true` | 底部灰线 / 默认内边距 |
-| `labelWidth` | String | `'90px'` | 筛选弹窗内表单标签宽度 |
-| `popoverWidth` | Number | `350` | 筛选弹窗宽度 |
-| `popoverFixed` | Boolean | `false` | 筛选弹窗 fixed 定位（修复 wujie 偏移） |
-| `otherSearchPlacement` | String | `'bottom-end'` | 筛选弹窗位置 |
-| `specClass` | Boolean | `false` | 特殊布局（左移 24px） |
-| `isFullscreen` | Boolean | `false` | 全屏模式下下拉定位修正 |
-
-事件：`update:modelValue`、`search`、`reset`；暴露方法：`search()`（父级主动触发查询）。
-
-```ts
-const searchData = computed(() => ({
-  searchListButtons: [
-    { label: translate('搜索'), attrs: { type: 'primary' }, events: { click: _search } },
-    { label: translate('重置'), events: { click: resetQuery } },
-  ],
-  searchList: [
-    { type: 'input', field: 'ipaddr', label: translate('登录地址'), attrs: { clearable: true } },
-    { type: 'select', field: 'status', label: translate('登录状态'), options: sys_common_status.value },
-  ],
-}))
-```
-
-### by-table 表格 %{#by-table}%
-
-基于 vxe-table 封装，内置列设置、虚拟滚动、空数据占位与列宽缓存。
-
-| 属性 | 类型 | 默认值 | 说明 |
-| --- | --- | --- | --- |
-| `tableData` | Array | `[]` | 表格数据 |
-| `columns` | Array | `[]` | 列配置（`field` / `title` / `width` / `align` / `type` / `render` 等） |
-| `tableName` | String | 必填 | 表格标识，用于列宽、列显隐缓存 |
-| `height` | Number / String | `'100%'` | 表格高度 |
-| `maxHeight` | Number | `0` | 最大高度 |
-| `autoHeight` | Boolean | `false` | 自动撑开高度 |
-| `isShowTableSet` | Boolean | `true` | 是否显示表头设置入口 |
-| `isVirtuallyScroll` | Boolean | `true` | 是否开启虚拟滚动 |
-| `isCustomLoading` | Boolean | `false` | 自定义 loading |
-| `isEmpty` / `customEmpty` | Boolean | `true` / `false` | 空数据占位 / 自定义空状态 |
-| `showOverflow` | Boolean / Number | `true` | `true` 单行省略；数字为最大显示行数 |
-| `remoteHeader` | Boolean | `true` | 表头是否异步获取（`false` 时取 `columns`） |
-
-表格事件与插槽沿用 vxe-table 契约（如 `@checkbox-change`），列插槽通过 `columns[].slots` 或模板具名插槽渲染。
-
-### by-pager 分页 %{#by-pager}%
-
-透传 `ElPagination` 全部 props，仅覆写两个默认值：`layout`（`'total, sizes, prev, pager, next, jumper'`）与 `background`（`true`）。事件与原生一致（`size-change` / `current-change` 等）。
-
-### by-modal 弹窗 %{#by-modal}%
-
-透传 `ElDialog` 全部 props（`v-model`、`title`、`width`、`append-to-body`、`header` / `footer` 插槽不变），并增强：
-
-| 属性 | 类型 | 默认值 | 说明 |
-| --- | --- | --- | --- |
-| `showFullscreen` | Boolean | `true` | 标题栏全屏按钮（双击标题同效） |
-| `loading` | Boolean | `false` | 内容区 loading 遮罩 |
-| `draggable` | Boolean | `true` | 可拖拽，双击弹窗复位位置 |
-| `alignCenter` | Boolean | `true` | 水平垂直居中 |
-| `overflow` | Boolean | `true` | 内容超高时内部滚动 |
-| `closeOnClickModal` | Boolean | `false` | 点击遮罩关闭（默认关闭，防误触丢表单） |
-| `closeOnPressEscape` | Boolean | `false` | ESC 关闭 |
-| `theme` | String | `''` | 外观：`default` / `plain` / `primary` |
-
-事件：`update:modelValue`（`v-model`）。
 
 :::tip 项目约定
 新增、修改、删除、导入、导出、详情等二级功能统一用 `by-modal`（`append-to-body`）实现，不写独立页、不直接手写 `el-dialog`；子组件暴露 `open(row)` 供父页面 `ref.open(...)` 调用，成功后 `emit('success')` 让父页面刷新列表。
 :::
-
-### by-icon 图标 %{#by-icon}%
-
-| 属性 | 类型 | 默认值 | 说明 |
-| --- | --- | --- | --- |
-| `icon` | String | 必填 | 图标名，渲染方式自动判别 |
-| `isCustomSvg` | Boolean | `false` | 强制按 SVG 雪碧图渲染 |
-| `className` | String | `''` | 附加类名 |
-| `size` | String | `''` | 字号（px） |
-
-判别规则：`isCustomSvg` → SVG；`ri-` 前缀 → remixicon 字体；首字母大写 → Element Plus 图标组件；其余 → 本地 SVG 雪碧图。
-
-### by-tree 树 %{#by-tree}%
-
-| 属性 | 类型 | 默认值 | 说明 |
-| --- | --- | --- | --- |
-| `defaultProps` | Object | `{ label: 'label', children: 'children' }` | 字段映射 |
-| `nodeKey` | String | `''` | 节点唯一键 |
-| `width` | Number | `200` | 树宽度 |
-| `label` / `children` | String | `'label'` / `'children'` | 标签 / 子节点字段 |
-| `showIcon` | Boolean | `false` | 是否显示图标 |
-| `onlySubClick` | Boolean | `false` | 仅子节点可点击 |
-| `customLabel` | Object | `{}` | 自定义拼接字段 |
-| `customLabelJoin` | String | `'、'` | 拼接分隔符 |
-| `rows` | Number | `0` | 标签行数限制 |
-| `hight` | Boolean | `true` | 是否高亮当前节点 |
-
-事件：`node-click`；暴露方法：`handleNodeClick`、`methods(name, ...args)`（透传 el-tree 方法）、`clear()`（清除高亮）。
-
-### 更多常用组件 %{#by-more}%
-
-| 组件 | 用途 | 主要 API |
-| --- | --- | --- |
-| `by-tone-card` | 渐变统计卡片（继承 ElCard） | `shadow`（默认 `never`）、`colorFrom` / `colorTo`（渐变起止色）、`title`、`icon`、`style`；插槽 `header` / 默认 |
-| `by-counter` | 数字滚动动画 | `startValue`（`0`）、`endValue`（`20`）、`duration`（`3000` ms）、`autoplay`（`true`）、`decimals`（`0`）、`decimal`（`.`）、`separator`（`,`）、`prefix` / `suffix`、`useEasing`、`easingFn` |
-| `by-seamless-scroll` | 列表无缝滚动（悬停暂停） | `speed`（px/s，默认 `180`）、`direction`（`up` / `down`）；暴露方法 `reset()` |
-| `by-image-viewer` | 图片查看：缩放 / 旋转 / 拖拽 / 翻页 | `urlList`（图片地址数组）、`width`（`100%`）、`height`（`100%`） |
-| `by-pdf-viewer` | PDF 预览（pdfjs-dist 渲染） | `pdfUrl`、`pdfName`、`border`（`false`） |
-| `by-qr-view` | 二维码 | 直接复用 `vue-qr`，透传 `text` / `size` / `logoSrc` / `margin` 等属性 |
-| `by-md-editor` | Markdown 编辑器 | `v-model`（`modelValue`）绑定内容，其余属性透传 `md-editor-v3` 的 `MdEditor` |
-| `by-lottie-player` | Lottie 动画 | `jsonLocalData`（本地 JSON）、`jsonRemoteData`（远程地址）、`width` / `height` |
-| `by-collapse` | 侧边栏折叠手柄 | 无 props；读取 settings store 的 `collapse`，点击调用 `toggleCollapse` |
 
 **组件选型优先级**：先查 `packages/by-ui/components/` 与 `src/components/` 是否已有封装，有则直接用；仅在无对应封装时才使用 `el-xxx` 原生组件。
 

@@ -69,7 +69,7 @@ pnpm --filter by-demo-main build:pro
 桌面端不维护独立组件库，组件使用方式与管理端完全一致：
 
 - 页面直接复用 `by-demo-main` 的 `views/` 与 `packages/by-ui` 的 `by-*` 组件；
-- 组件自动注册、`setupBy` 初始化、`by-search` / `by-table` / `by-modal` 等 API 见 [Vue3 管理端](/frontend/admin.html#by-ui)；
+- 组件自动注册、`setupBy` 初始化、`by-search` / `by-table` / `by-modal` 等 API 见 [组件级别](/frontend/admin-components.html)；
 - 若在桌面壳内新增原生能力（窗口控制、本地文件、托盘），通过 preload 暴露受控 API，页面侧用 `window.desktopApi.*` 调用，避免直接开启 `nodeIntegration`。
 
 ## API 与请求 %{#api}%
