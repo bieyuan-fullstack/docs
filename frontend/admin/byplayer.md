@@ -1,6 +1,6 @@
 # ByPlayer AI 播放器 %{#byplayer}%
 
-独立的轻量级视频播放器组件（项目地址：`F:\xm\byplayer`，npm 包名 `byplayer`），支持 MP4 / HLS(M3U8) / 直播流，内置 **P2P 加速**、**AI 动态去水印**、**陪看问答**等能力，移动端适配完善。
+独立的轻量级视频播放器组件（项目地址：`F:\xm\byplayer`，npm 包名 `byplayer`），支持 MP4 / HLS(M3U8) / 直播流，内置 **P2P 加速**、**AI 动态去水印**、**陪看问答**等能力，移动端适配完善。[查看演示效果](http://www.bieyuan.cc/byplayer/)
 
 ## 核心特性
 
@@ -160,22 +160,3 @@ const player = new byplayer({
   :ai-watermark="false"
   :ai-chat="false"
 />
-
-<a class="byplayer-demo-btn" href="http://www.bieyuan.cc/byplayer/" target="_blank" rel="noreferrer">查看演示效果 →</a>
-
-<style>
-.byplayer-demo-btn {
-  display: inline-block;
-  margin-top: 16px;
-  padding: 8px 20px;
-  border-radius: 6px;
-  background: var(--vp-c-brand-1);
-  color: #fff !important;
-  text-decoration: none;
-  font-size: 14px;
-  transition: opacity 0.2s;
-}
-.byplayer-demo-btn:hover {
-  opacity: 0.85;
-}
-</style>
