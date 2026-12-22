@@ -1,6 +1,6 @@
 # ByPlayer AI 播放器 %{#byplayer}%
 
-独立的轻量级视频播放器组件（项目地址：`F:\xm\byplayer`，npm 包名 `byplayer`），支持 MP4 / HLS(M3U8) / 直播流，内置 **P2P 加速**、**AI 动态去水印**、**陪看问答**等能力，移动端适配完善。<a href="http://www.bieyuan.cc/byplayer/" target="_blank" rel="noreferrer" class="no-icon">查看演示效果 →</a>
+独立的轻量级视频播放器组件（npm 包名 `byplayer`），支持 MP4 / HLS(M3U8) / 直播流，内置 **P2P 加速**、**AI 动态去水印**、**陪看问答**等能力，移动端适配完善。<a href="http://www.bieyuan.cc/byplayer/" target="_blank" rel="noreferrer" class="no-icon">查看演示效果 →</a>
 
 ## 核心特性
 
@@ -21,7 +21,7 @@
 pnpm add byplayer
 ```
 
-> 若 npm 未发布，可从本地 `F:\xm\byplayer` 构建后引入 `dist/byplayer.esm.js`，或将产物放入项目 vendor 目录。
+> 若 npm 未发布，可克隆源码仓库构建后引入 `dist/byplayer.esm.js`，或将产物放入项目 vendor 目录。
 
 ## 基础使用
 
