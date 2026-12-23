@@ -1,9 +1,9 @@
 <p align="center">
-  <a href="./README.md">简体中文</a> · <a href="./README_EN.md">English</a>
+  <img alt="莂源 logo" src="https://www.bieyuan.cc/logo.svg" width="160">
 </p>
 
 <p align="center">
-  <img alt="莂源 logo" src="https://www.bieyuan.cc/logo.svg" width="160">
+  <a href="./README.md">简体中文</a> · <a href="./README_EN.md">English</a>
 </p>
 
 <h1 align="center">莂源 · 面向多语言多端 Monorepo 的契约驱动全栈交付体系</h1>

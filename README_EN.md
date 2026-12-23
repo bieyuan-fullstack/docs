@@ -1,9 +1,9 @@
 <p align="center">
-  <a href="./README.md">简体中文</a> · <a href="./README_EN.md">English</a>
+  <img alt="bieyuan logo" src="https://www.bieyuan.cc/logo.svg" width="160">
 </p>
 
 <p align="center">
-  <img alt="bieyuan logo" src="https://www.bieyuan.cc/logo.svg" width="160">
+  <a href="./README.md">简体中文</a> · <a href="./README_EN.md">English</a>
 </p>
 
 <h1 align="center">Bieyuan · Contract-Driven Full-Stack Delivery for Multi-Language, Multi-Platform Monorepos</h1>
