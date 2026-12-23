@@ -1,6 +1,6 @@
 # 开始使用 %{#jianyi}%
 
-莂源是契约驱动的多语言全栈开发体系：`spec/` 中的 OpenAPI 契约是唯一事实来源，`apps/` 存放多端应用，`services/` 按语言组织多语言服务端，`packages/` 为跨应用共享包。
+莂源是面向多语言多端 Monorepo 的契约驱动全栈交付体系：`spec/` 中的 OpenAPI 契约是唯一事实来源，`apps/` 存放多端应用，`services/` 按语言组织多语言服务端，`packages/` 为跨应用共享包。
 
 ## 环境要求 %{#requirements}%
 

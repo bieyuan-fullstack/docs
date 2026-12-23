@@ -1,6 +1,6 @@
 ﻿# Introduction %{#introduction}%
 
-**Bieyuan · Contract-Driven Multi-Language Full-Stack Development System**
+**Bieyuan · Contract-Driven Full-Stack Delivery System for Multi-Language, Multi-Platform Monorepos**
 
 > One leaf reveals its source; one contract seals its bond.
 > As grass buds break the soil, living waters flow.

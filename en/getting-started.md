@@ -1,6 +1,6 @@
 # Getting Started %{#jianyi}%
 
-Bieyuan is a contract-driven multi-language full-stack development system: OpenAPI contracts in `spec/` are the single source of truth, `apps/` holds multi-platform applications, `services/` organizes backend services by language, and `packages/` contains shared packages across apps.
+Bieyuan is a contract-driven full-stack delivery system for multi-language, multi-platform Monorepos: OpenAPI contracts in `spec/` are the single source of truth, `apps/` holds multi-platform applications, `services/` organizes backend services by language, and `packages/` contains shared packages across apps.
 
 ## Requirements %{#requirements}%
 
