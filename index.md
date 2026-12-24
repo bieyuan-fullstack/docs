@@ -17,7 +17,7 @@ hero:
       text: 开始使用
       link: /introduction.html
     - theme: alt
-      text: 演示系统
+      text: 管理后台演示
       link: http://demo.bieyuan.cc/
 
 features:

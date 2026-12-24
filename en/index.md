@@ -17,7 +17,7 @@ hero:
       text: Get Started
       link: /en/introduction.html
     - theme: alt
-      text: Live Demo
+      text: Admin Dashboard Demo
       link: http://demo.bieyuan.cc/
 
 features:
