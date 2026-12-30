@@ -1,0 +1,14 @@
+# Dependency directories
+node_modules/
+dist/
+
+# vitepress build output
+.vitepress/dist
+.vitepress/cache
+.vitepress/.temp
+
+# vite 配置加载临时文件
+vite.config.ts.timestamp-*.mjs
+
+# 部署脚本的本地凭证配置（禁止提交）
+scripts/deploy.config.local.mjs

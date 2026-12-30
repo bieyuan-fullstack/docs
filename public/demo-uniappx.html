@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>莂源 · UniAppX 移动端演示</title>
+  <link rel="icon" href="/favicon.ico">
+  <style>
+    :root {
+      color-scheme: dark;
+      --page-bg: #111827;
+      --surface: #161f32;
+      --text: #d9e6eb;
+      --text-2: #abc4cc;
+      --text-3: #90a4b7;
+      --brand: #8fcb7e;
+      --brand-light: #75b96a;
+      --brand-lighter: #8fcb7e;
+      --brand-bg: #161f32;
+      --border: rgba(255, 255, 255, 0.12);
+      --phone-bg: #0d121b;
+      --phone-border: #262a44;
+      --shadow: 0 24px 64px rgba(0, 0, 0, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--brand);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--brand-light);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 40px;
+      padding: 0 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .brand,
+    .actions {
+      display: flex;
+      align-items: center;
+    }
+
+    .brand {
+      gap: 10px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .brand img {
+      width: 20px;
+      height: 20px;
+    }
+
+    .brand:hover {
+      color: var(--brand);
+    }
+
+    .actions {
+      gap: 20px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    main {
+      position: relative;
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 430px;
+      align-items: center;
+      gap: clamp(48px, 8vw, 112px);
+      width: min(1240px, 100%);
+      min-height: 0;
+      margin: 0 auto;
+      padding: 12px 48px 16px;
+      isolation: isolate;
+    }
+
+    main::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 78%;
+      z-index: -1;
+      width: min(600px, 70vw);
+      height: 560px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand-lighter), var(--brand-light));
+      opacity: 0.16;
+      filter: blur(72px);
+      pointer-events: none;
+    }
+
+    header {
+      max-width: 640px;
+      margin: 0;
+      text-align: left;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      margin-bottom: 12px;
+      padding: 4px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--brand-bg);
+      color: var(--brand);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 3.4vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      white-space: nowrap;
+      background: linear-gradient(292deg, var(--brand-light) 30%, var(--brand));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--text-2);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .phone {
+      position: relative;
+      justify-self: end;
+      width: 430px;
+      height: 100%;
+      max-height: 900px;
+      padding: 10px;
+      border: 1px solid var(--phone-border);
+      border-radius: 48px;
+      background: var(--phone-bg);
+      box-shadow: var(--shadow);
+    }
+
+
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 38px;
+      background: #ffffff;
+    }
+
+    .phone-screen iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 屏幕加载层：白底 + 转圈背景图，等 H5 真正渲染出内容后再淡出 */
+    .screen-loading {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .screen-loading::before {
+      content: "";
+      width: 40px;
+      height: 40px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238fcb7e' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9' opacity='0.25'/%3E%3Cpath d='M21 12a9 9 0 0 0-9-9'/%3E%3C/svg%3E") center / 40px 40px no-repeat;
+      animation: screen-loading-spin 0.9s linear infinite;
+    }
+
+    .screen-loading.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    @keyframes screen-loading-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+
+    footer {
+      padding: 0 24px 12px;
+      color: var(--text-3);
+      font-size: 13px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    footer a {
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 720px) {
+      .topbar {
+        height: 40px;
+        padding: 0 12px;
+      }
+
+      .actions {
+        gap: 12px;
+        font-size: 13px;
+      }
+
+      .actions .back-link {
+        display: none;
+      }
+
+      main {
+        display: block;
+        flex: 1;
+        min-height: 0;
+        padding: 16px 12px;
+      }
+
+      main::before,
+      header {
+        display: none;
+      }
+
+      .phone {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        padding: 0;
+        border: none;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+
+      .phone-screen {
+        border-radius: 0;
+      }
+
+      footer {
+        padding: 10px 16px;
+      }
+    }
+
+    @media (min-width: 721px) and (max-width: 960px) {
+      main {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 28px;
+        padding: 32px 24px;
+      }
+
+      header {
+        text-align: center;
+      }
+
+      .phone {
+        justify-self: center;
+        height: min(820px, calc(100vh - 280px));
+        min-height: 0;
+      }
+    }
+
+    @media (max-height: 820px) and (min-width: 721px) {
+      main {
+        padding-top: 8px;
+      }
+
+      header {
+        margin-bottom: 20px;
+      }
+
+      h1 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="topbar" aria-label="演示导航">
+    <a class="brand" href="/">
+      <img src="/logo.svg" alt="莂源">
+      <span>莂源</span>
+    </a>
+    <div class="actions">
+      <a class="back-link" href="/">返回文档</a>
+      <a href="/bieyuan-uniappx-h5/" target="_blank" rel="noopener">在新窗口打开 ↗</a>
+    </div>
+  </nav>
+
+  <main>
+    <header>
+      <div class="eyebrow">UniAppX 移动端演示</div>
+      <h1>莂源 · UniAppX 移动端演示</h1>
+      <p>UniAppX 打包的 H5 版本，与 Web / 桌面端共用同一套 OpenAPI 契约</p>
+    </header>
+
+    <div class="phone">
+      <div class="phone-screen">
+        <iframe src="/bieyuan-uniappx-h5/" title="莂源 UniAppX 移动端 H5 演示" allow="fullscreen" loading="lazy"></iframe>
+        <div class="screen-loading" aria-hidden="true"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    页面如未自动加载，可 <a href="/bieyuan-uniappx-h5/" target="_blank" rel="noopener">在新窗口打开 H5 演示</a>
+  </footer>
+  <script>
+    // 等 iframe 里的 H5 真正画出内容后再收起加载层（同源探测；跨域或超时直接放行）
+    ;(function () {
+      var overlay = document.querySelector('.screen-loading')
+      if (!overlay) return
+      var frame = overlay.parentElement.querySelector('iframe')
+      var start = Date.now()
+
+      function painted(doc) {
+        // Flutter Web：canvas 在 flt-glass-pane 的 shadow root 里，有尺寸说明首帧已画
+        var pane = doc.querySelector('flt-glass-pane')
+        var canvases = []
+        var lightCanvas = doc.querySelector('canvas')
+        if (lightCanvas) canvases.push(lightCanvas)
+        if (pane && pane.shadowRoot) {
+          var shadowCanvas = pane.shadowRoot.querySelector('canvas')
+          if (shadowCanvas) canvases.push(shadowCanvas)
+        }
+        for (var i = 0; i < canvases.length; i++) {
+          if (canvases[i].width > 0 && canvases[i].height > 0) return true
+        }
+        // Vue / React / UniApp：根节点已挂载出子元素
+        var host = doc.querySelector('#root, #app, uni-app')
+        if (host) return host.childElementCount > 0
+        // 兜底：已出现可见文本
+        return doc.body.innerText.trim().length > 0
+      }
+
+      function rendered() {
+        if (!frame) return true
+        try {
+          var doc = frame.contentDocument
+          if (!doc || doc.readyState !== 'complete' || !doc.body) return false
+          if (doc.querySelector('.app-loading')) return false
+          return painted(doc)
+        } catch (error) {
+          return true
+        }
+      }
+
+      function tick() {
+        if (rendered() || Date.now() - start > 15000) {
+          overlay.classList.add('is-hidden')
+          return
+        }
+        setTimeout(tick, 200)
+      }
+
+      setTimeout(tick, 150)
+    })()
+  </script>
+</body>
+
+</html>

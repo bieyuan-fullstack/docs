@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 588" width="720" role="img" aria-label="bieyuan-fullstack 路由守卫权限流程图">
+  <defs>
+    <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L7 4 L1 7 Z" fill="#0f8a5f"/>
+    </marker>
+    <marker id="arn" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L7 4 L1 7 Z" fill="#8a968f"/>
+    </marker>
+  </defs>
+
+  <rect x="270" y="20" width="180" height="44" rx="22" fill="#0f8a5f"/>
+  <text x="360" y="47" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">访问页面</text>
+  <line x1="360" y1="64" x2="360" y2="92" stroke="#0f8a5f" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="240" y="96" width="240" height="60" rx="14" fill="#f6f8f7" stroke="#dde5e1"/>
+  <text x="360" y="121" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2a26">白名单校验</text>
+  <text x="360" y="141" text-anchor="middle" font-size="12" fill="#5f6f68">routesWhiteList 命中？</text>
+  <line x1="480" y1="126" x2="546" y2="126" stroke="#8a968f" stroke-width="1.6" marker-end="url(#arn)"/>
+  <rect x="550" y="104" width="150" height="44" rx="22" fill="#eef2f0" stroke="#dde5e1"/>
+  <text x="625" y="123" text-anchor="middle" font-size="13" fill="#1f2a26">是 · 直接放行</text>
+  <text x="625" y="139" text-anchor="middle" font-size="11" fill="#5f6f68">无需鉴权</text>
+  <line x1="360" y1="156" x2="360" y2="184" stroke="#0f8a5f" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="372" y="176" font-size="12" fill="#5f6f68">否</text>
+
+  <rect x="240" y="188" width="240" height="60" rx="14" fill="#f6f8f7" stroke="#dde5e1"/>
+  <text x="360" y="213" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2a26">令牌校验</text>
+  <text x="360" y="233" text-anchor="middle" font-size="12" fill="#5f6f68">hasToken 是否已持有</text>
+  <line x1="480" y1="218" x2="546" y2="218" stroke="#8a968f" stroke-width="1.6" marker-end="url(#arn)"/>
+  <rect x="550" y="196" width="150" height="44" rx="22" fill="#eef2f0" stroke="#dde5e1"/>
+  <text x="625" y="215" text-anchor="middle" font-size="13" fill="#1f2a26">无 · 登录页</text>
+  <text x="625" y="231" text-anchor="middle" font-size="11" fill="#5f6f68">loginInterception</text>
+  <line x1="360" y1="248" x2="360" y2="276" stroke="#0f8a5f" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="240" y="280" width="240" height="64" rx="14" fill="#e3f3ec" stroke="#0f8a5f"/>
+  <text x="360" y="305" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2a26">获取用户信息</text>
+  <text x="360" y="325" text-anchor="middle" font-size="12" fill="#5f6f68">user/getUserInfo · 无token时</text>
+  <text x="360" y="339" text-anchor="middle" font-size="12" fill="#5f6f68">user/setVirtualRoles 虚拟角色</text>
+  <line x1="360" y1="344" x2="360" y2="372" stroke="#0f8a5f" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="240" y="376" width="240" height="64" rx="14" fill="#f6f8f7" stroke="#dde5e1"/>
+  <text x="360" y="401" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2a26">写入 ACL 权限</text>
+  <text x="360" y="421" text-anchor="middle" font-size="12" fill="#5f6f68">acl/setFull · acl/setRole</text>
+  <text x="360" y="435" text-anchor="middle" font-size="12" fill="#5f6f68">acl/setAbility</text>
+  <line x1="360" y1="440" x2="360" y2="468" stroke="#0f8a5f" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="240" y="472" width="240" height="56" rx="14" fill="#f6f8f7" stroke="#dde5e1"/>
+  <text x="360" y="496" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2a26">过滤动态路由</text>
+  <text x="360" y="516" text-anchor="middle" font-size="12" fill="#5f6f68">routes/setRoutes · rolesControl</text>
+  <line x1="360" y1="528" x2="360" y2="548" stroke="#0f8a5f" stroke-width="2" marker-end="url(#ar)"/>
+
+  <rect x="280" y="548" width="160" height="36" rx="18" fill="#0f8a5f"/>
+  <text x="360" y="571" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">完成访问</text>
+</svg>

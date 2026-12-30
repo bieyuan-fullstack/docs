@@ -1,0 +1,163 @@
+/* Style to get the cheat sheet link in the home page */
+
+/* 首页「获取架构」按钮：黑色底 + logo 图 + 脉冲光环（参考 Pinia 官网 CTA） */
+.VPHero .actions a[href='/pricing.html'] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--vp-c-brand-1);
+  background-color: #0f0f0f;
+  color: #fff !important;
+  font-weight: 600;
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.45),
+    0 0 12px rgba(52, 199, 123, 0.35);
+  transform: translateY(-2px);
+}
+
+.VPHero .actions a[href='/pricing.html']::before {
+  content: '';
+  width: 24px;
+  height: 24px;
+  flex: none;
+  background-image: url('/logo.svg');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.VPHero .actions a[href='/pricing.html']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--vp-c-brand-1);
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  animation: pricing-cta-ping 3s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes pricing-cta-ping {
+  15%,
+  to {
+    transform: scale(1.25, 2);
+    opacity: 0;
+  }
+}
+
+.VPHero .actions a[href='/pricing.html']:hover {
+  border-color: var(--vp-c-brand-1);
+  background-color: #1a1a1a;
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.55),
+    0 0 16px rgba(52, 199, 123, 0.5);
+}
+
+a.cta {
+  text-align: center;
+  border-radius: 8px;
+}
+
+a.cta:hover {
+  border-color: var(--vp-c-brand);
+  background-color: var(--c-bg-accent);
+}
+
+/* 首页「观看视频介绍」按钮：幽灵按钮 + 圆形播放图标（对齐 Pinia 官网 CTA） */
+.VPHero .actions a[href='https://www.bilibili.com/video/BV12Q2czJEDU/'] {
+  position: relative;
+  padding-left: 38px;
+  border-color: transparent;
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--vp-c-text-1);
+}
+
+.VPHero .actions a[href='https://www.bilibili.com/video/BV12Q2czJEDU/']:hover {
+  border-color: transparent;
+  background-color: var(--vp-c-default-soft);
+}
+
+.VPHero .actions a[href='https://www.bilibili.com/video/BV12Q2czJEDU/']::before {
+  content: '';
+  position: absolute;
+  display: block;
+  top: 9px;
+  left: 12px;
+  width: 20px;
+  height: 20px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.VPHero .actions a[href='https://www.bilibili.com/video/BV12Q2czJEDU/']::after {
+  content: '';
+  position: absolute;
+  display: block;
+  top: 15px;
+  left: 20px;
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 7px solid currentColor;
+}
+
+a.cta.vue-mastery::before {
+  content: '';
+  display: inline-block;
+  width: 25px;
+  height: 25px;
+  background-image: url('https://firebasestorage.googleapis.com/v0/b/vue-mastery.appspot.com/o/flamelink%2Fmedia%2Fvue-mastery-logo-small.png?alt=media&token=941fcc3a-2b6f-40e9-b4c8-56b3890da108');
+  background-size: 25px;
+  background-repeat: no-repeat;
+  background-position: bottom;
+  margin-right: 0.5em;
+}
+
+a.cta.vueschool {
+  position: relative;
+  color: currentColor;
+  padding-left: 38px !important;
+  transform: translateY(3px);
+  margin-left: 0px;
+}
+a.cta.vueschool::before {
+  content: '';
+  position: absolute;
+  display: block;
+  width: 20px;
+  height: 20px;
+  top: calc(50% - 10px);
+  left: 12px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+}
+
+a.cta.vueschool::after {
+  content: '';
+  position: absolute;
+  display: block;
+  width: 0;
+  height: 0;
+  top: calc(50% - 4px);
+  left: 20px;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 7px solid currentColor;
+}
+
+@media (max-width: 420px) {
+  a.cta.cta.vue-mastery {
+    max-width: 320px;
+    line-height: 1.5em;
+    white-space: normal;
+    display: block;
+    padding-bottom: 10px;
+    margin-left: 8px;
+    margin-right: 8px;
+  }
+}
