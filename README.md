@@ -259,11 +259,30 @@ flowchart TB
 | 能力 | 契约模块 | 服务 | 关键接口 |
 | --- | --- | --- | --- |
 | 模型注册与统一对话出口 | `spec/enterprise/ai-gateway` | `bieyuan-ai-gateway`（:9220） | `/api/app/ai-gateway/chat`、模型注册 / 启停、用量查询 |
-| 知识库与检索 | `spec/enterprise/ai-rag` | `bieyuan-ai-rag`（:9221） | 建库、文档入库、检索 |
+| 知识库与检索 | `spec/enterprise/ai-rag` | `bieyuan-ai-rag`（:9221） | 建库、文档入库、`/rag/ask` 问答、`/rag/audit` 审计；Dify 已打通，RAGFlow 可切换 |
 | 智能体与工具 | `spec/enterprise/ai-agent` | `bieyuan-ai-agent`（:9222） | `/tools` 白名单、编排执行 |
-| 数据智能 / 问数 | `spec/enterprise/ai-bi` | `bieyuan-ai-bi`（:9223） | `/query` 自然语言问数（只读、白名单表） |
+| 数据智能 / 问数 | `spec/enterprise/ai-bi` | `bieyuan-ai-bi`（:9223） | `/ask` 问数（NL→DSL→确定性 SQL）、`/metrics` 指标口径、`/audit` 问数审计 |
 | 智能客服 | `spec/enterprise/ai-customer` | `bieyuan-ai-customer`（:9224） | 会话、工单、转人工 |
 | 营销内容 | `spec/enterprise/ai-marketing` | `bieyuan-ai-marketing`（:9225） | 文案生成与审核 |
+
+### 5.2 知识库 RAG 双引擎（Dify 已打通 / RAGFlow 可切换）
+
+- 事实源：MySQL 存登记、权限、绑定与审计，七牛存原件；Dify / RAGFlow 只是可丢弃、可重建的派生索引。
+- 管理端：`GET·POST /api/admin/ai-rag/knowledge-bases`、`POST /{kbId}/documents/text|upload`、`DELETE /{kbId}/documents/{docId}`、`POST /{kbId}/documents/{docId}/reindex`、`POST /{kbId}/rebuild`。
+- 问答：`POST /api/admin/ai-rag/rag/ask` 与 `POST /api/app/ai-rag/rag/ask`，返回 `citations[{docId,source,chunkIndex,score,snippet,previewUrl,downloadUrl}]`，无依据 `refused=true`。
+- 文件：`GET /{kbId}/documents/{docId}/preview|download`（admin / app 双前缀）由后端鉴权后流式代理，不暴露七牛长期 URL 与签名 URL。
+- 绑定与审计：`GET·POST /api/admin/ai-rag/bindings`、`GET /api/admin/ai-rag/rag/audit`；绑定只存密钥引用名。
+- Dify：dataset 缺失自动创建并回写，`reindex/rebuild` 从七牛 `object_key` 或正文恢复，删除为软删 + 删引擎文档。
+- RAGFlow：未启用返回 `503`（不静默切 Dify）；启用后只改环境变量与 binding，不改业务代码、契约与前端。
+- 库结构按编号执行 `sql/enterprise/01_schema → 08_ai_bi_chatbi`；契约见 `spec/enterprise/ai-rag/openapi/ai-rag.yaml`。
+
+### 5.3 受控问数 ChatBI（NL→DSL→确定性 SQL）
+
+- 与知识库链路独立：自然语言只解析成指标/维度/时间/过滤/排序/limit 的 DSL，SQL 由服务端渲染，模型不写 SQL。
+- 取数只走独立只读账号（`BI_RO_URL/BI_RO_USER/BI_RO_PASSWORD`，未配置返回 `503`），表白名单 + 强制 limit + 禁 DDL/DML，违规 `422`。
+- 行级权限按 `X-User-Id / X-Tenant-Id / X-Roles / X-Dept-Id` 注入 WHERE；列级脱敏；SQL 原文只对授权角色返回。
+- 页面：`/ai/bi`、`/ai/bi/metrics`、`/ai/bi/audit`；菜单由 `02_menu_permissions.sql` 下发；库结构 `sql/enterprise/08_ai_bi_chatbi.sql`。
+- 评测：`enterprise/eval/datasets/bi-qa.jsonl` + `scripts/eval-bi.mjs`（`pnpm eval:bi`，阈值 0.90）。
 
 ## 七、各端契约消费方式
 
@@ -283,9 +302,9 @@ flowchart TB
 | 引擎 | 服务 | 端口 | 职责 | 契约 |
 | --- | --- | --- | --- | --- |
 | 业务 AI | `bieyuan-ai-gateway` | 9220 | 模型注册 / 启停、路由与降级、租户配额与令牌记账 | `spec/enterprise/ai-gateway` |
-| 业务 AI | `bieyuan-ai-rag` | 9221 | 知识库建库、文档切块入库、检索 | `spec/enterprise/ai-rag` |
+| 业务 AI | `bieyuan-ai-rag` | 9221 | 知识库建库、文档切块入库、检索问答（Dify 已打通，RAGFlow 可切换） | `spec/enterprise/ai-rag` |
 | 业务 AI | `bieyuan-ai-agent` | 9222 | 智能体编排，OpenAPI→MCP，只允许 `/tools` 白名单 | `spec/enterprise/ai-agent` |
-| 业务 AI | `bieyuan-ai-bi` | 9223 | 自然语言问数（Text2SQL），白名单表 + 只读 | `spec/enterprise/ai-bi` |
+| 业务 AI | `bieyuan-ai-bi` | 9223 | 受控问数：NL→DSL→确定性 SQL，独立只读库 + 行级权限 + 审计 | `spec/enterprise/ai-bi` |
 | 业务 AI | `bieyuan-ai-customer` | 9224 | 智能客服：知识问答、工单流转、转人工 | `spec/enterprise/ai-customer` |
 | 业务 AI | `bieyuan-ai-marketing` | 9225 | 营销内容生成，审核通过才可对外 | `spec/enterprise/ai-marketing` |
 | 研发 AI | 契约内编码流程 | — | 类型同步、测试草稿、编译与发布门禁 | `spec/**` |
@@ -299,7 +318,7 @@ flowchart TB
 ### 9.1 部署前置
 
 1. 解压企业版包，按基础版流程启动 gateway / auth / system 与业务模块
-2. 导入 `sql/base/` 后再执行 `sql/enterprise/` 三支脚本（菜单、权限与 AI 表结构）
+2. 导入 `sql/base/` 后再按编号顺序执行 `sql/enterprise/` 全部脚本（`01_schema` → `07_ai_rag_audit_source`：菜单、权限、AI 表、软删与审计字段）
 3. 把 `enterprise/deploy/nacos/enterprise-routes.yaml` 合并进 Nacos 网关配置并发布
 4. 用 `enterprise/deploy/env.example.sh` 的副本填部署机环境变量（密钥只注入部署机，不落库、不入包）
 5. 依次启动 6 个 AI 服务（9220-9225），确认 Nacos 服务列表全部在线
@@ -343,6 +362,37 @@ flowchart TB
 | 交付支持 | 1 个月答疑 | 3 个月答疑 + 部署培训 |
 
 > 企业版在基础版之上增加 `services/java/enterprise/`、`spec/enterprise/`、`enterprise/` 三个目录，基础版交付包不含。
+
+### 9.6 智能平台功能全景（落地亮点）
+
+企业版后台的「智能平台」不是聊天框，而是把 AI 的**能力、权限、证据**同时收进管理端——能力登记、风险分级、审计留痕三件事缺一不可。
+
+| 菜单分组 | 页面 | 能力 |
+| --- | --- | --- |
+| 知识库 | 知识库列表 / 文档 / 检索审计 | 建库、文本或文件入库、重建索引、软删；文本入库文档无需原件即可受控预览/下载；检索审计记录命中 `docId`、引用摘要与**结构化拒答原因** |
+| 智能问数 | 自然语言问数 / 指标口径 / 问数审计 | 自然语言 → DSL → 确定性 SQL，独立只读账号执行；指标口径后台维护；每次问数落审计 |
+| 智能体 | 智能体管理 / 智能体列表 / 会话测试 / 运行记录 | 定义与版本分离；运行记录保留意图、步骤、工具链、命中文档、模型、审批与令牌 |
+| 智能应用 | MCP 工具 / 审批中心 / AI 审计中心 | 工具按 **读 / 写 / 敏感** 分级，声明审批策略与允许角色；写操作必须审批 + 幂等键；审计中心统一聚合、筛选、导出与链路回放 |
+
+**一次交互 = 一条可追溯证据链**（以 `traceId` 为主键，从入口串到结果）：
+
+```
+入口请求（网关生成/透传 X-Trace-Id，回写响应头，下发 X-User-Id / X-Tenant-Id）
+  → 智能体运行（agentId / sessionId / 意图 / 步骤）
+  → 知识库检索（kbId / question 摘要 / hitDocIds / citations / refusedReason）
+  → 模型网关（model / provider / token / latency / 降级标记）
+  → MCP 工具（toolName / 参数摘要 / riskLevel / approvalStatus / 幂等键）
+  → 问数（DSL / SQL 摘要 / rowCount / latency / needsReview）
+  → 审批（approvalId / 决策 / 审批人 / 理由）
+  → 分链路落表，由「AI 审计中心」按 traceId 聚合为时间线
+```
+
+四条硬约束，决定了这套东西能不能上生产：
+
+- **脱敏留痕**：只存摘要，不写 AK/SK、API Key、长期签名 URL 与正文全文；工具参数存 `args_digest`；文件预览/下载由后端鉴权代理，签名 URL 不出服务。
+- **拒答有原因**：`NO_HIT` / `FILTERED` / `LOW_RELEVANCE` / `ENGINE_ERROR`，不允许一句「无依据」了事。
+- **写操作先审批**：审批单携带 `trace_id` 与 `idempotency_key`，通过/拒绝/回滚都能并回同一条链路。
+- **成本可算**：模型按次审计（token / 耗时 / 降级 / 限流）与天级用量表并存，既能逐条追溯，也能按租户出账。
 
 ## 十、自动化 AI 测试
 

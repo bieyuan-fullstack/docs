@@ -5,7 +5,7 @@
 ## 部署前置 %{#prerequisites}%
 
 1. 解压企业版包，按基础版流程启动 `gateway` / `auth` / `system` 与业务模块
-2. 先导入 `sql/base/`，再执行 `sql/enterprise/` 三支脚本（菜单、权限与 AI 表结构）
+2. 先导入 `sql/base/`，再按编号顺序执行 `sql/enterprise/` 全部脚本（`01_schema` → `07_ai_rag_audit_source`）
 3. 把 `enterprise/deploy/nacos/enterprise-routes.yaml` 合并进 Nacos 网关配置并发布
 4. 复制 `enterprise/deploy/env.example.sh`，在部署机上填写环境变量（密钥只注入部署机，不落库、不入包）
 5. 依次启动 6 个 AI 服务（9220-9225），确认 Nacos 服务列表全部在线

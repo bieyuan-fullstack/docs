@@ -37,6 +37,8 @@ features:
     details: "Incremental builds compile only what changed; AI writes tests and validates contracts, narrowing the regression scope so issues are blocked before release. How to check: every commit reports the modules it affects."
   - title: 🤖 Business AI | Safe Integration
     details: "A model gateway centralises access and connects to RAG and existing APIs for support, analytics Q&A and workflow scenarios. Tools are authorised by contract, so AI can only call registered APIs and never reaches the database directly. How to check: unregistered calls are rejected and logged."
+  - title: 🧠 Business AI | Engines swap, business stays; indexes are disposable, originals are not
+    details: "Knowledge bases run on Dify or RAGFlow — or on a knowledge base you build yourself: MySQL holds records, permissions and audits, object storage keeps originals, and the engine only builds a rebuildable index. In-house agents orchestrate MCP tools inside the contract. Switching engines only touches environment variables and bindings — business code, contracts and frontend stay untouched."
   - title: 🛡️ Business AI | Permissions and Audit to the Person
     details: "Identity passthrough, RBAC, tenant isolation and sensitive-field masking; code changes, AI calls and data access are all logged, traceable to a person and rollback-ready. How to check: any AI call can be traced to caller, time, parameters and result."
   - title: 🏗️ One Foundation | Multi-Platform, Multi-Language
