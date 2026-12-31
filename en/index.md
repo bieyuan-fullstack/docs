@@ -24,7 +24,7 @@ hero:
       link: /demo-reactnative.html
     - theme: alt
       text: Watch Video Intro
-      link: https://www.bilibili.com/video/BV12Q2czJEDU/
+      link: https://www.bilibili.com/video/BV1Cw24zUEaM/
       target: _blank
       rel: noopener
 

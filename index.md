@@ -64,7 +64,7 @@ hero:
       link: /pricing.html
     - theme: alt
       text: 观看视频介绍
-      link: https://www.bilibili.com/video/BV12Q2czJEDU/
+      link: https://www.bilibili.com/video/BV1Cw24zUEaM/
       target: _blank
       rel: noopener
 
