@@ -1,4 +1,4 @@
-﻿﻿﻿﻿---
+---
 layout: home
 
 title: bieyuan
@@ -9,7 +9,7 @@ hero:
   text: "Make Enterprise AI Safe to Adopt, Ready to Use, Built to Land"
   tagline: "Development: write only the contract — change it once, every client syncs;<br>Business: keep existing systems untouched — connect LLMs to ship support, data Q&A and workflows;<br>Governance: per-person permissions, every action logged, accountability traceable."
   image:
-    src: /logokai.png
+    src: /logo.svg
     alt: bieyuan
     id: "image-src-kai"
   actions:
@@ -90,101 +90,48 @@ features:
 ---
 
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
+import { onBeforeUnmount, onMounted, createApp, h } from 'vue'
 import HomeSponsors from '@theme/components/HomeSponsors.vue'
+import InteractiveLogo from '@theme/components/InteractiveLogo.vue'
 
-const eyeState = ref(0)
-const isBlinking = ref(false)
-// 挂在 window 上，避免切换语言后组件重建导致多个眨眼定时器并存
-const BLINK_TIMER_KEY = '__bieyuanBlinkTimer'
+// 挂在 window 上，保证组件实例重建后仍能卸载上一次创建的应用
+const LOGO_APP_KEY = '__bieyuanLogoApp'
 
-// 执行单次眨眼动画
-async function blinkOnce() {
-  isBlinking.value = true
-
-  // 闭眼
-  eyeState.value = 1
-  await sleep(260) // 闭眼持续时间
-
-  // 睁眼
-  eyeState.value = 0
-  await sleep(260) // 睁眼持续时间
-
-  isBlinking.value = false
-}
-
-// 随机时间后触发眨眼
-function scheduleBlink() {
-  if (isBlinking.value) return
-
-  // 随机间隔时间（1-3秒）
-  const randomDelay = 1000 + Math.random() * 2000
-  const win = window as any
-  win[BLINK_TIMER_KEY] = setTimeout(() => {
-    doubleBlink().then(scheduleBlink)
-  }, randomDelay)
-}
-
-// 执行连续两次眨眼
-async function doubleBlink() {
-  if (isBlinking.value) return
-
-  await blinkOnce()
-  await sleep(50) // 两次眨眼之间的间隔
-  await blinkOnce()
-}
-
-// 辅助函数：模拟sleep
-function sleep(ms: any) {
-  return new Promise((resolve) => setTimeout(resolve, ms))
-}
-
-watch(eyeState, (newState) => {
-  if (newState === 1) {
-    // 闭眼时
-    if (document.querySelector('#image-src-kai') &&  document.querySelector('#image-src-bi')){
-      document.querySelector('#image-src-kai').style.display = 'none'
-      document.querySelector('#image-src-bi').style.display = 'block'
-    }
-  } else {
-    // 睁眼时
-    if (document.querySelector('#image-src-kai') &&  document.querySelector('#image-src-bi')){
-     document.querySelector('#image-src-kai').style.display = 'block'
-     document.querySelector('#image-src-bi').style.display = 'none'
-    }
-  }
-})
-
-onMounted(() => {
+function mountInteractiveLogo() {
   const container = document.querySelector('.image-container')
   if (!container) return
-  // 清理上一页注入的 logo，避免中英文切换后出现多个
-  container.querySelectorAll('.interactive-logo-mount').forEach((el) => el.remove())
-  const bis = container.querySelectorAll<HTMLImageElement>('#image-src-bi')
-  bis.forEach((el, index) => {
-    if (index > 0) el.remove()
-  })
-  const kai = container.querySelector<HTMLElement>('#image-src-kai')
-  if (kai) kai.style.display = 'block'
-  if (!bis.length) {
-    const firstChild = container.firstElementChild
-    const img = document.createElement('img')
-    img.src = '/logobi.png'
-    img.alt = 'bieyuan'
-    img.className = 'VPImage image-src'
-    img.id = 'image-src-bi'
-    img.style.display = 'none'
-    container.insertBefore(img, firstChild?.nextElementSibling ?? null)
-  }
-  if (!(window as any)[BLINK_TIMER_KEY]) scheduleBlink()
-})
+  const win = window as any
+  // 隐藏默认 hero 图片，挂载交互式 logo
+  const imgs = container.querySelectorAll('img')
+  imgs.forEach((img) => ((img as HTMLElement).style.display = 'none'))
+  // 先清理上一次挂载，避免中英文切换后重复出现多个 logo
+  win[LOGO_APP_KEY]?.unmount()
+  win[LOGO_APP_KEY] = null
+  container.querySelectorAll('.interactive-logo-mount, #image-src-bi').forEach((el) => el.remove())
+  const mountEl = document.createElement('div')
+  mountEl.className = 'interactive-logo-mount'
+  container.appendChild(mountEl)
+  const app = createApp({ render: () => h(InteractiveLogo) })
+  app.mount(mountEl)
+  win[LOGO_APP_KEY] = app
+}
+
+onMounted(mountInteractiveLogo)
 
 onBeforeUnmount(() => {
   const win = window as any
-  if (win[BLINK_TIMER_KEY]) clearTimeout(win[BLINK_TIMER_KEY])
-  win[BLINK_TIMER_KEY] = null
+  win[LOGO_APP_KEY]?.unmount()
+  win[LOGO_APP_KEY] = null
 })
 </script>
+
+<style>
+.interactive-logo-mount {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+</style>
 
 <section class="practice-cases">
   <h2 class="practice-title">Practitioners and Case Studies</h2>

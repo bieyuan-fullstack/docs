@@ -1,4 +1,4 @@
-﻿﻿# Introduction %{#introduction}%
+# Introduction %{#introduction}%
 
 <MasteringPiniaLink
   href="https://play.gumlet.io/embed/6b37a55b07ea664f1796fe97"

@@ -1,4 +1,4 @@
-﻿# witSearch Search Component %{#witSearch}%
+# witSearch Search Component %{#witSearch}%
 
 `witSearch` is one of the most used core components in backend systems. To unify search area styles and interactions, you can render beautiful search component views by configuring simple JSON objects. It's easy to use with two-way data binding, WYSIWYG, reducing 90% of repetitive work.
 
