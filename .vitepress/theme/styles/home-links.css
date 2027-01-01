@@ -1,7 +1,8 @@
 /* Style to get the cheat sheet link in the home page */
 
 /* 首页「获取架构」按钮：黑色底 + logo 图 + 脉冲光环（参考 Pinia 官网 CTA） */
-.VPHero .actions a[href='/pricing.html'] {
+/* 用属性后缀匹配，同时命中中文 /pricing.html 与英文 /en/pricing.html */
+.VPHero .actions a[href$='/pricing.html'] {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -18,7 +19,7 @@
   transform: translateY(-2px);
 }
 
-.VPHero .actions a[href='/pricing.html']::before {
+.VPHero .actions a[href$='/pricing.html']::before {
   content: '';
   width: 24px;
   height: 24px;
@@ -29,7 +30,7 @@
   background-repeat: no-repeat;
 }
 
-.VPHero .actions a[href='/pricing.html']::after {
+.VPHero .actions a[href$='/pricing.html']::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -48,7 +49,7 @@
   }
 }
 
-.VPHero .actions a[href='/pricing.html']:hover {
+.VPHero .actions a[href$='/pricing.html']:hover {
   border-color: var(--vp-c-brand-1);
   background-color: #1a1a1a;
   box-shadow:

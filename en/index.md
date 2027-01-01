@@ -20,8 +20,48 @@ hero:
       text: Admin Dashboard Demo
       link: http://demo.bieyuan.cc/
     - theme: alt
-      text: Mobile Demo
+      text: React Native mobile demo
       link: /demo-reactnative.html
+      target: _blank
+      rel: noopener
+    - theme: alt
+      text: Flutter mobile demo
+      link: /demo-flutter.html
+      target: _blank
+      rel: noopener
+    - theme: alt
+      text: UniApp mobile demo
+      link: /demo-uniapp.html
+      target: _blank
+      rel: noopener
+    - theme: alt
+      text: UniApp X mobile demo
+      link: /demo-uniappx.html
+      target: _blank
+      rel: noopener
+    - theme: alt
+      text: KMP (Kotlin + Swift) native mobile demo
+      link: /demo-kmp.html
+      target: _blank
+      rel: noopener
+    - theme: alt
+      text: Electron desktop demo
+      link: /demo-electron.html
+      target: _blank
+      rel: noopener
+    - theme: alt
+      text: NW.js desktop demo
+      link: /demo-nwjs.html
+      target: _blank
+      rel: noopener
+    - theme: alt
+      text: Tauri desktop demo
+      link: /demo-tauri.html
+      target: _blank
+      rel: noopener
+    - theme: alt
+      text: Get the Bieyuan Full-Stack Architecture
+      link: /en/pricing.html
     - theme: alt
       text: Watch Video Intro
       link: https://www.bilibili.com/video/BV19i2YzSENr/?vd_source=8808d7384bb07b5d200d074c44f6ca73
