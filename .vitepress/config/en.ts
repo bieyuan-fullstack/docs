@@ -38,6 +38,11 @@ export const enConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
         activeMatch: '^/en/introduction.html',
       },
       {
+        text: 'Get the Architecture',
+        link: '/en/pricing.html',
+        activeMatch: '^/en/pricing.html',
+      },
+      {
         text: 'Frontend',
         link: '/en/frontend/index.html',
         activeMatch: '^/en/frontend/',
@@ -92,6 +97,10 @@ export const enConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
             {
               text: 'What is 莂源 (bieyuan)?',
               link: '/en/introduction.html',
+            },
+            {
+              text: 'Get the Architecture',
+              link: '/en/pricing.html',
             },
             {
               text: 'Getting Started',

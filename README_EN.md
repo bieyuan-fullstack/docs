@@ -29,7 +29,7 @@ Every platform demo can be opened directly:
 | Mobile | <a href="https://www.bieyuan.cc/demo-reactnative.html" target="_blank" rel="noopener">React Native</a> · <a href="https://www.bieyuan.cc/demo-flutter.html" target="_blank" rel="noopener">Flutter</a> · <a href="https://www.bieyuan.cc/demo-uniapp.html" target="_blank" rel="noopener">UniApp</a> · <a href="https://www.bieyuan.cc/demo-uniappx.html" target="_blank" rel="noopener">UniApp X</a> · <a href="https://www.bieyuan.cc/demo-kmp.html" target="_blank" rel="noopener">KMP(Kotlin+Swift)</a> |
 | Desktop | <a href="https://www.bieyuan.cc/demo-electron.html" target="_blank" rel="noopener">Electron</a> · <a href="https://www.bieyuan.cc/demo-nwjs.html" target="_blank" rel="noopener">NW.js</a> · <a href="https://www.bieyuan.cc/demo-tauri.html" target="_blank" rel="noopener">Tauri</a> |
 
-> Docs site: <a href="https://www.bieyuan.cc/en/introduction.html" target="_blank" rel="noopener">Getting Started</a> ｜ Architecture and pricing: <a href="https://www.bieyuan.cc/pricing.html" target="_blank" rel="noopener">Get the Bieyuan Full-Stack Architecture</a> ｜ Video intro: <a href="https://www.bilibili.com/video/BV19i2YzSENr/?vd_source=8808d7384bb07b5d200d074c44f6ca73" target="_blank" rel="noopener">Bilibili</a>
+> Docs site: <a href="https://www.bieyuan.cc/en/introduction.html" target="_blank" rel="noopener">Getting Started</a> ｜ Architecture and pricing: <a href="https://www.bieyuan.cc/en/pricing.html" target="_blank" rel="noopener">Get the Bieyuan Full-Stack Architecture</a> ｜ Video intro: <a href="https://www.bilibili.com/video/BV19i2YzSENr/?vd_source=8808d7384bb07b5d200d074c44f6ca73" target="_blank" rel="noopener">Bilibili</a>
 
 ## I. Core Idea
 
