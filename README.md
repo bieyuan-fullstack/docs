@@ -29,7 +29,7 @@
 | 移动端 | <a href="https://www.bieyuan.cc/demo-reactnative.html" target="_blank" rel="noopener">React Native</a> · <a href="https://www.bieyuan.cc/demo-flutter.html" target="_blank" rel="noopener">Flutter</a> · <a href="https://www.bieyuan.cc/demo-uniapp.html" target="_blank" rel="noopener">UniApp</a> · <a href="https://www.bieyuan.cc/demo-uniappx.html" target="_blank" rel="noopener">UniApp X</a> · <a href="https://www.bieyuan.cc/demo-kmp.html" target="_blank" rel="noopener">KMP(Kotlin+Swift)</a> |
 | 桌面端 | <a href="https://www.bieyuan.cc/demo-electron.html" target="_blank" rel="noopener">Electron</a> · <a href="https://www.bieyuan.cc/demo-nwjs.html" target="_blank" rel="noopener">NW.js</a> · <a href="https://www.bieyuan.cc/demo-tauri.html" target="_blank" rel="noopener">Tauri</a> |
 
-> 文档站：<a href="https://www.bieyuan.cc/introduction.html" target="_blank" rel="noopener">开始使用</a> ｜ 架构与报价：<a href="https://www.bieyuan.cc/pricing.html" target="_blank" rel="noopener">获取莂源全栈架构</a> ｜ 视频介绍：<a href="https://www.bilibili.com/video/BV1Cw24zUEaM/" target="_blank" rel="noopener">B 站</a>
+> 文档站：<a href="https://www.bieyuan.cc/introduction.html" target="_blank" rel="noopener">开始使用</a> ｜ 架构与报价：<a href="https://www.bieyuan.cc/pricing.html" target="_blank" rel="noopener">获取莂源全栈架构</a> ｜ 视频介绍：<a href="https://www.bilibili.com/video/BV19i2YzSENr/?vd_source=8808d7384bb07b5d200d074c44f6ca73" target="_blank" rel="noopener">B 站</a>
 
 ## 一、核心理念
 

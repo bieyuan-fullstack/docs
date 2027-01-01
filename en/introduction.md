@@ -2,7 +2,7 @@
 
 <MasteringPiniaLink
   href="https://play.gumlet.io/embed/6b367b99ac5491fa4d2e7e9d"
-  mp-link="https://www.bilibili.com/video/BV1Cw24zUEaM/"
+  mp-link="https://www.bilibili.com/video/BV19i2YzSENr/?vd_source=8808d7384bb07b5d200d074c44f6ca73"
   title="Bieyuan · AI-Native Full-Stack Architecture, Contract-Driven"
 />
 
