@@ -7,11 +7,11 @@ import { computed, ref } from 'vue'
 const { site } = useData()
 const translations = {
   videoLink: {
-    'en-US': 'Master this and much more with a free video from Bilibili',
+    'en-US': 'Master this and much more with a free video from Youtube',
     'zh': '通过 Bilibili 的免费视频掌握更多内容',
   },
   videoEmbed: {
-    'en-US': 'Master this and much more with a free video from Bilibili',
+    'en-US': 'Master this and much more with a free video from Youtube',
     'zh': '通过 Bilibili 的免费视频掌握更多内容',
   },
   watchMoreA: {
