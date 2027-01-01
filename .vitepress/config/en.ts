@@ -402,6 +402,65 @@ export const enConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
             {
               text: 'Java (Spring Cloud)',
               link: '/en/backend/java.html',
+              collapsed: true,
+              items: [
+                {
+                  text: 'Backend Development Guide',
+                  link: '/en/backend/java/index.html',
+                },
+                {
+                  text: 'Pagination',
+                  link: '/en/backend/java/pagination.html',
+                },
+                {
+                  text: 'Import and Export',
+                  link: '/en/backend/java/excel.html',
+                },
+                {
+                  text: 'Permission Control',
+                  link: '/en/backend/java/permission.html',
+                },
+                {
+                  text: 'Authentication and Login',
+                  link: '/en/backend/java/auth.html',
+                },
+                {
+                  text: 'Exception Handling',
+                  link: '/en/backend/java/exception.html',
+                },
+                {
+                  text: 'Logging',
+                  link: '/en/backend/java/logger.html',
+                },
+                {
+                  text: 'Data Caching',
+                  link: '/en/backend/java/cache.html',
+                },
+                {
+                  text: 'Data Permissions and Multiple Data Sources',
+                  link: '/en/backend/java/datasource.html',
+                },
+                {
+                  text: 'Data Masking',
+                  link: '/en/backend/java/sensitive.html',
+                },
+                {
+                  text: 'Upload and Download',
+                  link: '/en/backend/java/upload.html',
+                },
+                {
+                  text: 'Code Generation',
+                  link: '/en/backend/java/gen.html',
+                },
+                {
+                  text: 'Scheduled Jobs',
+                  link: '/en/backend/java/job.html',
+                },
+                {
+                  text: 'API Documentation',
+                  link: '/en/backend/java/apidoc.html',
+                },
+              ],
             },
             {
               text: 'Python (Django + FastAPI)',
