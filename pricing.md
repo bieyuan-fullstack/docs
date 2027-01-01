@@ -1,5 +1,10 @@
 # 获取架构 %{#pricing}%
 
+<MasteringPiniaLink
+  href="https://play.gumlet.io/embed/6b377c6907ea664f1795e1c3"
+  title="莂源 · 契约驱动的 AI 原生全栈架构"
+/>
+
 <section class="product-hero">
   <p class="product-name">莂源双引擎企业版</p>
   <p class="product-sub">让 AI 进研发，也进业务——同一份契约，同一套治理</p>
