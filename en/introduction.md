@@ -1,8 +1,8 @@
 ﻿﻿﻿﻿﻿﻿# Introduction %{#introduction}%
 
 <MasteringPiniaLink
-  href="https://play.gumlet.io/embed/6b377c6907ea664f1795e1c3"
-  mp-link="https://www.bilibili.com/video/BV19i2YzSENr/?vd_source=8808d7384bb07b5d200d074c44f6ca73"
+  href="https://play.gumlet.io/embed/6b37a55b07ea664f1796fe97"
+  mp-link="https://www.youtube.com/watch?v=uunoiqGr-MQ"
   title="Bieyuan · AI-Native Full-Stack Architecture, Contract-Driven"
 />
 

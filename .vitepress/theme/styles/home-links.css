@@ -68,7 +68,9 @@ a.cta:hover {
 }
 
 /* 首页「观看视频介绍」按钮：幽灵按钮 + 圆形播放图标（对齐 Pinia 官网 CTA） */
-.VPHero .actions a[href='https://www.bilibili.com/video/BV19i2YzSENr/?vd_source=8808d7384bb07b5d200d074c44f6ca73'] {
+/* 中文站跳 B 站，英文站跳 YouTube，两种地址共用同一套样式 */
+.VPHero .actions a[href='https://www.bilibili.com/video/BV19i2YzSENr/?vd_source=8808d7384bb07b5d200d074c44f6ca73'],
+.VPHero .actions a[href^='https://www.youtube.com/watch'] {
   position: relative;
   padding-left: 38px;
   border-color: transparent;
@@ -77,12 +79,14 @@ a.cta:hover {
   color: var(--vp-c-text-1);
 }
 
-.VPHero .actions a[href='https://www.bilibili.com/video/BV19i2YzSENr/?vd_source=8808d7384bb07b5d200d074c44f6ca73']:hover {
+.VPHero .actions a[href='https://www.bilibili.com/video/BV19i2YzSENr/?vd_source=8808d7384bb07b5d200d074c44f6ca73']:hover,
+.VPHero .actions a[href^='https://www.youtube.com/watch']:hover {
   border-color: transparent;
   background-color: var(--vp-c-default-soft);
 }
 
-.VPHero .actions a[href='https://www.bilibili.com/video/BV19i2YzSENr/?vd_source=8808d7384bb07b5d200d074c44f6ca73']::before {
+.VPHero .actions a[href='https://www.bilibili.com/video/BV19i2YzSENr/?vd_source=8808d7384bb07b5d200d074c44f6ca73']::before,
+.VPHero .actions a[href^='https://www.youtube.com/watch']::before {
   content: '';
   position: absolute;
   display: block;
@@ -94,7 +98,8 @@ a.cta:hover {
   border-radius: 50%;
 }
 
-.VPHero .actions a[href='https://www.bilibili.com/video/BV19i2YzSENr/?vd_source=8808d7384bb07b5d200d074c44f6ca73']::after {
+.VPHero .actions a[href='https://www.bilibili.com/video/BV19i2YzSENr/?vd_source=8808d7384bb07b5d200d074c44f6ca73']::after,
+.VPHero .actions a[href^='https://www.youtube.com/watch']::after {
   content: '';
   position: absolute;
   display: block;
