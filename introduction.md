@@ -1,7 +1,7 @@
 # 简介 %{#introduction}%
 
 <MasteringPiniaLink
-  href="https://play.gumlet.io/embed/6b367b99ac5491fa4d2e7e9d"
+  href="https://play.gumlet.io/embed/6b377c6907ea664f1795e1c3"
   mp-link="https://www.bilibili.com/video/BV19i2YzSENr/?vd_source=8808d7384bb07b5d200d074c44f6ca73"
   title="莂源 · 契约驱动的 AI 原生全栈架构"
 />
