@@ -118,6 +118,69 @@ export const enConfig: LocaleSpecificConfig<DefaultTheme.Config> = {
             {
               text: 'Vue3 Admin',
               link: '/en/frontend/admin.html',
+              collapsed: true,
+              items: [
+                {
+                  text: 'Component Levels',
+                  link: '/en/frontend/admin/index.html',
+                },
+                {
+                  text: 'Data Display Components',
+                  link: '/en/frontend/admin/data.html',
+                },
+                {
+                  text: 'Search and Form Components',
+                  link: '/en/frontend/admin/form.html',
+                },
+                {
+                  text: 'Overlay and Feedback Components',
+                  link: '/en/frontend/admin/overlay.html',
+                },
+                {
+                  text: 'Utility and Enhancement Components',
+                  link: '/en/frontend/admin/utils.html',
+                },
+                {
+                  text: 'App-Local Shared Components',
+                  link: '/en/frontend/admin/local.html',
+                },
+                {
+                  text: 'ByPlayer AI Player',
+                  link: '/en/frontend/admin/byplayer.html',
+                },
+                {
+                  text: 'Shared Methods',
+                  link: '/en/frontend/admin/methods.html',
+                },
+                {
+                  text: 'Overlay Usage',
+                  link: '/en/frontend/admin/overlay-usage.html',
+                },
+                {
+                  text: 'Permission Usage',
+                  link: '/en/frontend/admin/permission.html',
+                },
+                {
+                  text: 'Dictionary Usage',
+                  link: '/en/frontend/admin/dict.html',
+                },
+                {
+                  text: 'Config Parameters',
+                  link: '/en/frontend/admin/config.html',
+                },
+                {
+                  text: 'Icon Usage',
+                  link: '/en/frontend/admin/icon.html',
+                },
+                {
+                  text: 'Form Validation',
+                  link: '/en/frontend/admin/validate.html',
+                },
+                {
+                  text: 'Page Patterns',
+                  link: '/en/frontend/admin/patterns.html',
+                },
+              ],
             },
             {
               text: 'React Native Mobile',
