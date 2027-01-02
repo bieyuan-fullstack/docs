@@ -342,6 +342,51 @@ Major Chinese companies — especially e-commerce and core internet businesses �
 
 > The enterprise edition adds three directories on top of the base edition: `services/java/enterprise/`, `spec/enterprise/` and `enterprise/`. The base-edition package does not include them.
 
+### 9.6 AI Platform Capabilities (What Is Live)
+
+The AI platform in the enterprise admin is not a chat box — it pulls AI **capability, permission and evidence** into the console at the same time; capability registration, risk tiers and audit trails are all required.
+
+| Menu group | Pages | Capabilities |
+| --- | --- | --- |
+| Knowledge base | Knowledge base list / Documents / Retrieval audit | Create a base, ingest text or files, rebuild the index, soft delete; text-ingested documents can be previewed and downloaded under control without the original file; retrieval audit records the hit `docId`, citation snippets and **structured refusal reasons** |
+| Data Q&A | Natural-language questions / Metric definitions / Q&A audit | Natural language → DSL → deterministic SQL, executed with a dedicated read-only account; metric definitions are maintained in the console; every question is audited |
+| Agents | Agent management / Agent list / Session testing / Run records | Definition and version are separated; run records keep the intent, steps, toolchain, hit documents, model, approvals and tokens |
+| Intelligent apps | MCP tools / Approval center / AI audit center | Tools are graded into **`READ` / `REVERSIBLE_WRITE` / `CRITICAL` / `BLOCKED`** tiers, declaring approval policy, allowed roles and allowed tenants; write operations require approval plus an idempotency key; `by_ai_mcp_tool` is the single authority for exposure, so unregistered means denied; the audit center aggregates, filters, exports and replays traces |
+
+**One interaction = one traceable evidence chain** (keyed by `traceId`, from entry to result):
+
+```
+Entry request (gateway generates or passes X-Trace-Id, writes it back in the response header, forwards X-User-Id / X-Tenant-Id)
+  → Agent run (agentId / sessionId / intent / steps)
+  → Knowledge retrieval (kbId / question digest / hitDocIds / citations / refusedReason)
+  → Model gateway (model / provider / token / latency / degradation flag)
+  → MCP tool (toolName / argument digest / riskLevel / approvalStatus / idempotency key)
+  → Data Q&A (DSL / SQL digest / rowCount / latency / needsReview)
+  → Approval (approvalId / decision / approver / reason)
+  → Written per link, aggregated into a timeline by traceId in the AI audit center
+```
+
+Four hard constraints decide whether this can run in production:
+
+- **Masked evidence**: only digests are stored — no AK/SK, API keys, long-lived signed URLs or full text; tool arguments are kept as `args_digest`; file preview and download are proxied by the backend under authorization, so signed URLs never leave the service.
+- **Refusals carry reasons**: `NO_HIT` / `FILTERED` / `LOW_RELEVANCE` / `ENGINE_ERROR` — a bare "no basis" is not acceptable.
+- **Approval before writes**: approval tickets carry `trace_id` and `idempotency_key`, so approvals, rejections and rollbacks all join the same trace.
+- **Costs are attributable**: per-call model audit (token / latency / degradation / rate limiting) sits alongside daily usage tables, supporting both per-trace tracing and per-tenant billing.
+
+### 9.7 MCP Tool Governance and Legacy-System Adapters (Implemented)
+
+Legacy HIS/ERP/CRM/EMR systems stay as they are — nothing is rewritten or migrated. Their capabilities are registered as governed tools through an **adapter → MCP tool → governance gateway** chain, so agents, Dify and external MCP clients all call through a single exit.
+
+| Layer | What is in place |
+| --- | --- |
+| Tool registry | `by_ai_mcp_tool` is now the registry: `adapter_type`, `target_system`, `endpoint_ref`, input/output schema, `allowed_tenants`, `idempotent`, `timeout_ms`, `retry_times`, `rate_limit`, `status`. A tool is exposed **only when the row exists and the code implements it**; deleting the row makes calls fail with `MCP_TOOL_NOT_REGISTERED` plus a denial audit record |
+| Risk tiers | Four tiers — `READ` / `REVERSIBLE_WRITE` / `CRITICAL` / `BLOCKED`. High-risk tools are rejected at construction time, write tools must declare approval, and legacy `WRITE` / `HIGH_RISK` values are mapped in code |
+| Adapter layer | The REST adapter is live: tools only reference `endpoint_ref`, while addresses and host allowlists live in server-side config. Outbound calls pass scheme validation → host allowlist → cloud-metadata/link-local blocking → explicit loopback/private-network switches, otherwise failing with `MCP_TARGET_FORBIDDEN`. Read endpoints retry a bounded number of times; write endpoints never retry. Responses expose only the `data` business node |
+| No direct database access | Agents and models never receive connection strings or SQL. Read-only database/middle-table access goes through parameterised `by_ai_mcp_sql_template` entries (table created, implementation in a later phase) |
+| Rollback switches | `MCP_ADAPTERS_ENABLED` (fall back to direct calls), `MCP_WRITE_ENABLED` (write channel), `MCP_AUDIT_HASH_ENABLED` (audit hash chain) — flip the switch first, then roll back the jar |
+
+Verified online on 2027-01-02: registry metadata is visible in the admin console; deleting a registry row blocks calls and restoring it recovers them; three read tools return real data through the REST adapter (including path parameters and identity passthrough); argument injection and missing identity return `MCP_ARGUMENT_INVALID` and `MCP_IDENTITY_FORBIDDEN`, all written to the audit table. The gap analysis and the seven-phase plan live in `docs/enterprise/his-erp-mcp-governance-plan.md`.
+
 ## X. Automated AI Testing
 
 The positioning of AI testing: **use the contract as the oracle and turn test generation from manual labour into a reviewable pipeline step**. AI provides throughput, the contract provides correctness, and humans adjudicate what is uncertain.

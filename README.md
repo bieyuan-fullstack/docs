@@ -372,7 +372,7 @@ flowchart TB
 | 知识库 | 知识库列表 / 文档 / 检索审计 | 建库、文本或文件入库、重建索引、软删；文本入库文档无需原件即可受控预览/下载；检索审计记录命中 `docId`、引用摘要与**结构化拒答原因** |
 | 智能问数 | 自然语言问数 / 指标口径 / 问数审计 | 自然语言 → DSL → 确定性 SQL，独立只读账号执行；指标口径后台维护；每次问数落审计 |
 | 智能体 | 智能体管理 / 智能体列表 / 会话测试 / 运行记录 | 定义与版本分离；运行记录保留意图、步骤、工具链、命中文档、模型、审批与令牌 |
-| 智能应用 | MCP 工具 / 审批中心 / AI 审计中心 | 工具按 **读 / 写 / 敏感** 分级，声明审批策略与允许角色；写操作必须审批 + 幂等键；审计中心统一聚合、筛选、导出与链路回放 |
+| 智能应用 | MCP 工具 / 审批中心 / AI 审计中心 | 工具按 **`READ` / `REVERSIBLE_WRITE` / `CRITICAL` / `BLOCKED`** 四档分级，声明审批策略、允许角色与允许租户；写操作必须审批 + 幂等键；`by_ai_mcp_tool` 是工具对外暴露的唯一权威，未登记即拒绝；审计中心统一聚合、筛选、导出与链路回放 |
 
 **一次交互 = 一条可追溯证据链**（以 `traceId` 为主键，从入口串到结果）：
 
@@ -393,6 +393,20 @@ flowchart TB
 - **拒答有原因**：`NO_HIT` / `FILTERED` / `LOW_RELEVANCE` / `ENGINE_ERROR`，不允许一句「无依据」了事。
 - **写操作先审批**：审批单携带 `trace_id` 与 `idempotency_key`，通过/拒绝/回滚都能并回同一条链路。
 - **成本可算**：模型按次审计（token / 耗时 / 降级 / 限流）与天级用量表并存，既能逐条追溯，也能按租户出账。
+
+### 9.7 旧系统接入与 MCP 工具防腐层（已实施）
+
+旧 HIS/ERP/CRM/EMR 保持原样，不改不迁，通过「适配器 → MCP 工具 → 治理网关」注册成受控工具，智能体、Dify 与外部 MCP Client 都只能从同一个出口调用。
+
+| 层次 | 已落地内容 |
+| --- | --- |
+| 工具登记 | `by_ai_mcp_tool` 升级为登记表：`adapter_type`、`target_system`、`endpoint_ref`、入参/出参 Schema、`allowed_tenants`、`idempotent`、`timeout_ms`、`retry_times`、`rate_limit`、`status`；**表里有行且代码有实现才对外暴露**，DBA 删行即以 `MCP_TOOL_NOT_REGISTERED` 拒绝并落拒绝审计 |
+| 风险分级 | 四档 `READ` / `REVERSIBLE_WRITE` / `CRITICAL` / `BLOCKED`，高危工具在构造阶段就拒绝注册，写工具必须声明审批，旧值 `WRITE`、`HIGH_RISK` 由代码兼容映射 |
+| 适配器（防腐层） | REST 适配器已接入：工具只认 `endpoint_ref`，地址与主机白名单只在服务端配置；出站过「协议校验 → 主机白名单 → 云元数据/链路本地拦截 → 回环/内网显式开关」，命中即 `MCP_TARGET_FORBIDDEN`；只读端点限次重试，写端点一次成败；响应只回传 `data` 业务节点 |
+| 无法直连数据库 | 智能体与模型不会拿到连接串与 SQL；只读库/中间表场景走 `by_ai_mcp_sql_template` 参数化模板（表已建，实现待阶段 3+） |
+| 回滚开关 | `MCP_ADAPTERS_ENABLED`（退回改造前直连）/ `MCP_WRITE_ENABLED`（写通道）/ `MCP_AUDIT_HASH_ENABLED`（审计哈希链），出问题先关开关再回退包 |
+
+验收口径（2027-01-02 线上实测）：登记元数据在管理端可见；删除登记行后调用被拒、回填后恢复；三个只读工具经 REST 适配器返回真实数据（含路径参数与身份透传）；参数注入与缺身份分别返回 `MCP_ARGUMENT_INVALID`、`MCP_IDENTITY_FORBIDDEN` 并全部落审计。差异分析与七阶段计划见仓库 `docs/enterprise/his-erp-mcp-governance-plan.md`。
 
 ## 十、自动化 AI 测试
 
